@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive Oversized Tee — Scroll Sequence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B523B',
+        'on-primary': '#FAF8F4',
+        'secondary': '#37301B',
+        'on-secondary': '#FAF8F4',
+        'accent': '#9E5624',
+        'on-accent': '#FAF8F4',
+        'surface': '#F4F1EA',
+        'on-surface': '#2D2618',
+        'surface-container-low': '#FAF8F4',
+        'surface-container': '#E6DFD1',
+        'surface-container-high': '#D2C5A8',
+        'on-surface-variant': '#5F5E59',
+        'outline': '#81765D',
+        'outline-variant': '#CDC6B9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#2E5A36',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '0px',
+        'sm': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Subtle initial preload curtain -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-kicker">Preparing Sequence</p>
+      <div class="loader-track">
+        <div id="loader-bar" class="loader-bar"></div>
+      </div>
+      <p id="loader-text" class="loader-count">0 / 168</p>
+    </div>
+  </div>
+
+  <!-- Transparent top navigation bar -->
+  <header id="topbar" class="topbar">
+    <a href="#scroll-track" class="brand" aria-label="Modern Fashion &amp; Fabrics Home">
+      <img src="assets/logo.png?v=3" alt="Modern Fashion &amp; Fabrics" class="brand-logo" />
+    </a>
+
+    <nav class="top-nav" aria-label="Primary sections">
+      <a href="#scroll-track" class="nav-link is-active" data-section="scroll-track">Sequence</a>
+      <a href="#craft" class="nav-link" data-section="craft">Craft</a>
+      <a href="#lookbook" class="nav-link" data-section="lookbook">Lookbook</a>
+      <a href="#sizing" class="nav-link" data-section="sizing">Sizing</a>
+      <a href="#reviews" class="nav-link" data-section="reviews">Reviews</a>
+      <a href="#care" class="nav-link" data-section="care">Care</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button
+        id="clean-toggle"
+        class="icon-pill sequence-only"
+        type="button"
+        aria-pressed="false"
+        title="Hide or show text overlays"
+      >
+        Clean View
+      </button>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="menu-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d2618" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg class="close-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2d2618" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Translucent dropdown menu for narrow screens -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile sections" hidden>
+    <a href="#scroll-track" class="mobile-nav-link is-active" data-section="scroll-track">Sequence</a>
+    <a href="#craft" class="mobile-nav-link" data-section="craft">Craft</a>
+    <a href="#lookbook" class="mobile-nav-link" data-section="lookbook">Lookbook</a>
+    <a href="#sizing" class="mobile-nav-link" data-section="sizing">Sizing</a>
+    <a href="#reviews" class="mobile-nav-link" data-section="reviews">Reviews</a>
+    <a href="#care" class="mobile-nav-link" data-section="care">Care</a>
+  </nav>
+
+  <!-- Sticky scroll track -->
+  <main id="scroll-track" class="scroll-track">
+    <div class="stage">
+      <canvas id="frame-canvas" aria-label="Scroll-driven animation of an olive green oversized t-shirt"></canvas>
+
+      <!-- Subtle vignette so typography stays effortless to read -->
+      <div class="stage-wash" aria-hidden="true"></div>
+
+      <!-- Story beats timed to the actual frames -->
+      <div id="overlays" class="overlays">
+        <!-- Top Headline & Fading Subheadline (matches TERRA Instrument Serif + Outfit) -->
+        <section id="sequence-intro" class="sequence-intro" aria-label="Introduction">
+          <h1 class="sequence-headline">Modern Fashion And Fabrics</h1>
+          <p id="sequence-subheadline" class="sequence-subheadline">Quality ensures satisfaction</p>
+
+          <!-- Transparent search bar (fades out during shirt animation, reappears after) -->
+          <div id="sequence-search" class="sequence-search" role="search">
+            <form id="sequence-search-form" class="search-bar" autocomplete="off">
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input
+                id="sequence-search-input"
+                class="search-input"
+                type="search"
+                placeholder="Search fabrics, sizing, care, reviews..."
+                aria-label="Search site sections"
+                style="background: transparent; background-color: transparent; border: 0; box-shadow: none; outline: none;"
+              />
+              <button id="sequence-search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+                &times;
+              </button>
+              <button class="search-submit" type="submit">
+                Search
+              </button>
+            </form>
+            <ul id="sequence-search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+          </div>
+        </section>
+
+        <!-- Minimal bottom scroll cue on opening frame -->
+        <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+          <span class="scroll-line"></span>
+          <span class="scroll-label">Scroll to explore</span>
+        </div>
+
+        <!-- Beat 2: Frames 24 - 60 (shirt descending on the left margin) -->
+        <section class="beat beat-left" data-start="0.16" data-end="0.39" data-fade-in="0.05" data-fade-out="0.05">
+          <p class="step-index">01</p>
+          <h2 class="beat-title">First Descent</h2>
+          <p class="beat-copy">
+            Entering a warm plaster studio carved by diagonal morning light.
+          </p>
+        </section>
+
+        <!-- Beat 3: Frames 68 - 110 (fabric billowing, right margin) -->
+        <section class="beat beat-right" data-start="0.44" data-end="0.68" data-fade-in="0.05" data-fade-out="0.05">
+          <p class="step-index">02</p>
+          <h2 class="beat-title">Weight &amp; Drape</h2>
+          <p class="beat-copy">
+            Heavyweight cotton catches the air, unfolding naturally before settling.
+          </p>
+        </section>
+
+        <!-- Beat 4: Frames 128 - 168 (hero settled pose, left margin) -->
+        <section class="beat beat-left beat-final" data-start="0.76" data-end="1.00" data-fade-in="0.06" data-fade-out="0.00">
+          <p class="step-index">03</p>
+          <h2 class="beat-title">Settled Form</h2>
+          <p class="beat-copy">
+            Drop-shoulder silhouette, structured ribbed collar, and soft ground shadow.
+          </p>
+          <button id="replay-btn" class="replay-btn" type="button">
+            Replay Sequence &#8634;
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+    <!-- TERRA editorial product sections (navbar & hero removed) -->
+  <div class="terra-sections bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary border-t border-outline-variant">
+<!-- BAND 1: Material Swatches & Craftsmanship (Sand Tonal Band) -->
+        <section id="craft" class="bg-surface-container border-b border-outline-variant py-section">
+          <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+              <!-- Left: Editorial Intro & 4 Concrete Specs -->
+              <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+                <div>
+                  <span class="font-label text-label-sm uppercase tracking-widest text-secondary block mb-gutter-sm" data-design-text-token="label-sm">Material Study</span>
+                  <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                    Built around a single, unyielding jersey weight.
+                  </h2>
+                  <p class="font-body text-body-lg text-on-surface-variant mt-gutter-md text-pretty" data-design-text-token="body-lg">
+                    Most tees collapse after ten washes. We knitted long-staple Peruvian organic cotton into a dense 320 GSM double-jersey, then enzyme-washed each piece in Earth Brown pigment.
+                  </p>
+                </div>
+
+                <dl class="border-t border-outline-variant divide-y divide-outline-variant">
+                  <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                    <dt class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Fabric Weight</dt>
+                    <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">320 GSM Double-Jersey</dd>
+                  </div>
+                  <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                    <dt class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Fiber</dt>
+                    <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">100% GOTS Organic Cotton</dd>
+                  </div>
+                  <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                    <dt class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Collar Spec</dt>
+                    <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">28mm 1x1 Bound Ribbing</dd>
+                  </div>
+                  <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                    <dt class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Finish</dt>
+                    <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Pre-shrunk (&lt;1.5% variance)</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Right: Material Swatches (Double-Hairline Chamfered Plates) -->
+              <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant p-gutter-sm">
+                  <div class="border border-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+                    <header class="flex items-baseline justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Knit Density</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">SWATCH 01</span>
+                    </header>
+                    <img src="assets/swatch-01.jpg" alt="Macro texture of 320 GSM Earth Brown organic cotton jersey" class="w-full h-64 object-cover border border-outline-variant">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      Compact combed yarns eliminate surface pilling while keeping breathable airflow through warmer afternoons.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- COMPONENT: card-elevated -->
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant p-gutter-sm">
+                  <div class="border border-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+                    <header class="flex items-baseline justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Collar &amp; Seam</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">SWATCH 02</span>
+                    </header>
+                    <img src="assets/swatch-02.jpg" alt="Close-up of thick ribbed crew collar and twin-needle shoulder seam" class="w-full h-64 object-cover border border-outline-variant">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      Twin-needle coverstitching across the dropped shoulder and a high-recovery 28mm collar that sits flat.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 2: Deep Olive-Brown Editorial Lookbook Band -->
+        <section id="lookbook" class="bg-primary text-on-primary border-b border-secondary py-section">
+          <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+              <div class="lg:col-span-6">
+                <div class="border border-on-primary/30 p-gutter-sm">
+                  <img src="assets/lookbook.jpg" alt="Model wearing TERRA Tshirt in Earth Brown with relaxed stone trousers in sunlit gallery" class="w-full h-[520px] object-cover object-top block">
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-xl">
+                <span class="font-label text-label-sm uppercase tracking-widest text-surface-container-high" data-design-text-token="label-sm">
+                  Silhouette &amp; Proportion
+                </span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-on-primary text-balance" data-design-text-token="display-md">
+                  Dropped shoulder, cropped hem, effortless volume.
+                </h2>
+                <p class="font-body text-body-lg text-on-primary/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+                  Cut with generous chest room and sleeves that graze the elbow, Tshirt balances relaxed proportion with a slightly shortened body length so it pairs cleanly over wide-leg trousers or denim.
+                </p>
+
+                <div class="border-t border-on-primary/25 pt-gutter-lg grid grid-cols-3 gap-gutter-lg">
+                  <div>
+                    <span class="font-label text-label-sm uppercase text-surface-container-high block" data-design-text-token="label-sm">Model Height</span>
+                    <span class="font-title text-title-lg text-on-primary tabular-nums mt-gutter-xs block" data-design-text-token="title-lg">6&#39;1&#34; / 185cm</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm uppercase text-surface-container-high block" data-design-text-token="label-sm">Wearing Size</span>
+                    <span class="font-title text-title-lg text-on-primary mt-gutter-xs block" data-design-text-token="title-lg">Size L</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm uppercase text-surface-container-high block" data-design-text-token="label-sm">Fit Profile</span>
+                    <span class="font-title text-title-lg text-on-primary mt-gutter-xs block" data-design-text-token="title-lg">Boxy Relaxed</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 3: Fit & Sizing Matrix (Warm Stone Paper) -->
+        <section id="sizing" class="bg-surface border-b border-outline-variant py-section">
+          <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+              <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent" data-design-text-token="label-sm">Fit &amp; Measurements</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                  Garment specifications by size.
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Take your usual size for an intentional oversized drape. Size down one step for a closer, classic boxy fit.
+                </p>
+              </div>
+
+              <div class="lg:col-span-8">
+                <!-- COMPONENT: tabs-horizontal -->
+                <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+                  <div role="tablist" aria-label="Measurement units" class="flex items-center border-b border-outline-variant gap-gutter-xl">
+                    <button role="tab" id="tab-in" aria-selected="true" aria-controls="panel-in" tabindex="0" class="unit-tab pb-gutter-md border-b-2 border-on-surface text-on-surface font-label text-label-lg uppercase tracking-wider cursor-pointer">
+                      <span data-design-text-token="label-lg">Inches (IN)</span>
+                    </button>
+                    <button role="tab" id="tab-cm" aria-selected="false" aria-controls="panel-cm" tabindex="-1" class="unit-tab pb-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase tracking-wider cursor-pointer transition-colors duration-state-change">
+                      <span data-design-text-token="label-lg">Centimeters (CM)</span>
+                    </button>
+                  </div>
+
+                  <div role="tabpanel" id="panel-in" aria-labelledby="tab-in" tabindex="0" class="pt-gutter-lg overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-outline-variant">
+                          <th class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Size</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Chest (Half)</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Body Length</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Shoulder</th>
+                          <th class="py-gutter-sm pl-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Sleeve</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-outline-variant tabular-nums font-body text-body-md">
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XS</td><td class="py-gutter-md px-gutter-md">21.5&#34;</td><td class="py-gutter-md px-gutter-md">26.5&#34;</td><td class="py-gutter-md px-gutter-md">20.0&#34;</td><td class="py-gutter-md pl-gutter-md">8.5&#34;</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">S</td><td class="py-gutter-md px-gutter-md">22.5&#34;</td><td class="py-gutter-md px-gutter-md">27.5&#34;</td><td class="py-gutter-md px-gutter-md">21.0&#34;</td><td class="py-gutter-md pl-gutter-md">9.0&#34;</td></tr>
+                        <tr class="bg-surface-container-low"><td class="py-gutter-md pr-gutter-md font-title text-title-md">M</td><td class="py-gutter-md px-gutter-md">23.5&#34;</td><td class="py-gutter-md px-gutter-md">28.5&#34;</td><td class="py-gutter-md px-gutter-md">22.0&#34;</td><td class="py-gutter-md pl-gutter-md">9.5&#34;</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">L</td><td class="py-gutter-md px-gutter-md">24.8&#34;</td><td class="py-gutter-md px-gutter-md">29.5&#34;</td><td class="py-gutter-md px-gutter-md">23.0&#34;</td><td class="py-gutter-md pl-gutter-md">10.0&#34;</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XL</td><td class="py-gutter-md px-gutter-md">26.0&#34;</td><td class="py-gutter-md px-gutter-md">30.5&#34;</td><td class="py-gutter-md px-gutter-md">24.0&#34;</td><td class="py-gutter-md pl-gutter-md">10.5&#34;</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XXL</td><td class="py-gutter-md px-gutter-md">27.2&#34;</td><td class="py-gutter-md px-gutter-md">31.2&#34;</td><td class="py-gutter-md px-gutter-md">25.0&#34;</td><td class="py-gutter-md pl-gutter-md">11.0&#34;</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div role="tabpanel" id="panel-cm" aria-labelledby="tab-cm" tabindex="0" class="pt-gutter-lg overflow-x-auto" hidden>
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-outline-variant">
+                          <th class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Size</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Chest (Half)</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Body Length</th>
+                          <th class="py-gutter-sm px-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Shoulder</th>
+                          <th class="py-gutter-sm pl-gutter-md font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Sleeve</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-outline-variant tabular-nums font-body text-body-md">
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XS</td><td class="py-gutter-md px-gutter-md">54.6 cm</td><td class="py-gutter-md px-gutter-md">67.3 cm</td><td class="py-gutter-md px-gutter-md">50.8 cm</td><td class="py-gutter-md pl-gutter-md">21.6 cm</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">S</td><td class="py-gutter-md px-gutter-md">57.2 cm</td><td class="py-gutter-md px-gutter-md">69.9 cm</td><td class="py-gutter-md px-gutter-md">53.3 cm</td><td class="py-gutter-md pl-gutter-md">22.9 cm</td></tr>
+                        <tr class="bg-surface-container-low"><td class="py-gutter-md pr-gutter-md font-title text-title-md">M</td><td class="py-gutter-md px-gutter-md">59.7 cm</td><td class="py-gutter-md px-gutter-md">72.4 cm</td><td class="py-gutter-md px-gutter-md">55.9 cm</td><td class="py-gutter-md pl-gutter-md">24.1 cm</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">L</td><td class="py-gutter-md px-gutter-md">63.0 cm</td><td class="py-gutter-md px-gutter-md">74.9 cm</td><td class="py-gutter-md px-gutter-md">58.4 cm</td><td class="py-gutter-md pl-gutter-md">25.4 cm</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XL</td><td class="py-gutter-md px-gutter-md">66.0 cm</td><td class="py-gutter-md px-gutter-md">77.5 cm</td><td class="py-gutter-md px-gutter-md">61.0 cm</td><td class="py-gutter-md pl-gutter-md">26.7 cm</td></tr>
+                        <tr><td class="py-gutter-md pr-gutter-md font-title text-title-md">XXL</td><td class="py-gutter-md px-gutter-md">69.1 cm</td><td class="py-gutter-md px-gutter-md">79.2 cm</td><td class="py-gutter-md px-gutter-md">63.5 cm</td><td class="py-gutter-md pl-gutter-md">27.9 cm</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 4: Verified Wearer Reviews (Off-White Paper Band) -->
+        <section id="reviews" class="bg-surface-container-low border-b border-outline-variant py-section">
+          <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+              <div>
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent block mb-gutter-sm" data-design-text-token="label-sm">Wearer Notes</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                  Field-tested across 142 orders.
+                </h2>
+              </div>
+              <div class="flex items-center gap-gutter-md border border-outline-variant bg-surface px-gutter-lg py-gutter-sm">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">4.9</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Average Rating</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">98% recommend fit</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+              <article class="bg-surface border border-outline-variant p-gutter-sm h-full">
+                <div class="border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Verified Buyer · Size L</span>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Collar stays crisp all day</h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      &#34;The 320 GSM weight is substantial without feeling stiff. Earth Brown reads olive in sunlight and warm umber indoors.&#34;
+                    </p>
+                  </div>
+                  <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between text-on-surface-variant">
+                    <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Marcus K.</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6&#39;0&#34; / 178 lbs</span>
+                  </footer>
+                </div>
+              </article>
+
+              <article class="bg-surface border border-outline-variant p-gutter-sm h-full">
+                <div class="border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Verified Buyer · Size S</span>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ideal cropped boxy drape</h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      &#34;Finally an oversized tee that doesn&#39;t hang down to mid-thigh. The dropped shoulder sits cleanly with pleated trousers.&#34;
+                    </p>
+                  </div>
+                  <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between text-on-surface-variant">
+                    <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Elena R.</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5&#39;7&#34; / 135 lbs</span>
+                  </footer>
+                </div>
+              </article>
+
+              <article class="bg-surface border border-outline-variant p-gutter-sm h-full">
+                <div class="border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Verified Buyer · Size M</span>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zero shrinkage after three washes</h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      &#34;Washed cold and hung dry as recommended. Seam alignment stayed dead straight and the fabric only got softer.&#34;
+                    </p>
+                  </div>
+                  <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between text-on-surface-variant">
+                    <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Devon T.</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5&#39;10&#34; / 162 lbs</span>
+                  </footer>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 5: Care, Provenance & Shipping Accordion (Warm Stone Paper) -->
+        <section id="care" class="bg-surface py-section">
+          <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div class="lg:col-span-4">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent block mb-gutter-sm" data-design-text-token="label-sm">Details &amp; Care</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                  Built to outlast seasonal cycles.
+                </h2>
+              </div>
+
+              <div class="lg:col-span-8">
+                <!-- COMPONENT: accordion-group -->
+                <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-outline-variant divide-y divide-outline-variant">
+                  <details class="group py-gutter-lg" open>
+                    <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wash &amp; Garment Care</span>
+                      <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                    </summary>
+                    <div class="pt-gutter-md pr-gutter-xl">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                        Machine wash cold (30°C) inside-out with like earth tones using mild liquid detergent. Lay flat or hang dry in shade. Avoid tumble drying to preserve the 320 GSM fiber loft.
+                      </p>
+                    </div>
+                  </details>
+
+                  <details class="group py-gutter-lg">
+                    <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Organic Cotton Provenance</span>
+                      <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                    </summary>
+                    <div class="pt-gutter-md pr-gutter-xl">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                        Knit, dyed, and sewn at a family-owned GOTS-certified mill in Lima, Peru using 100% rain-fed organic Pima and upland cotton blends.
+                      </p>
+                    </div>
+                  </details>
+
+                  <details class="group py-gutter-lg">
+                    <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shipping &amp; 30-Day Exchanges</span>
+                      <span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                    </summary>
+                    <div class="pt-gutter-md pr-gutter-xl">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                        Orders dispatch within 24 business hours. Complimentary size exchanges and returns within 30 days on unworn garments with tags attached.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      <!-- Footer: Deep Umber Band -->
+      <footer class="bg-secondary text-on-secondary border-t border-outline-variant py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end pb-gutter-xl border-b border-on-secondary/20">
+            <div class="lg:col-span-6">
+              <span class="font-label text-label-sm uppercase tracking-widest text-surface-container-high block mb-gutter-sm" data-design-text-token="label-sm">Studio Dispatch</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary text-balance" data-design-text-token="headline-lg">
+                Receive restock notes for Batch 05.
+              </h2>
+            </div>
+            <div class="lg:col-span-6">
+              <form id="newsletter-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input id="newsletter-email" type="email" required placeholder="name@domain.com" class="flex-1 bg-transparent border border-on-secondary/40 text-on-secondary placeholder:text-on-secondary/60 px-gutter-lg py-gutter-md font-body text-body-md focus:outline-none focus:border-on-secondary focus-visible:ring-2 focus-visible:ring-on-secondary">
+                <button type="submit" class="px-gutter-xl py-gutter-md bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Join Dispatch</span>
+                </button>
+              </form>
+              <p id="newsletter-status" class="font-body text-body-md text-surface-container-high mt-gutter-sm" hidden data-design-text-token="body-md">
+                Added to the Batch 05 studio dispatch list.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md text-on-secondary/75">
+            <span class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">© 2026 TERRA GARMENT STUDIO</span>
+            <div class="flex items-center gap-gutter-xl">
+              <a href="#craft" class="font-label text-label-sm uppercase tracking-wider hover:text-on-secondary" data-design-text-token="label-sm">Material</a>
+              <a href="#sizing" class="font-label text-label-sm uppercase tracking-wider hover:text-on-secondary" data-design-text-token="label-sm">Sizing</a>
+              <a href="#care" class="font-label text-label-sm uppercase tracking-wider hover:text-on-secondary" data-design-text-token="label-sm">Care</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
