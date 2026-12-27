@@ -109,6 +109,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 a[href^="https://wa.me"]{visibility:hidden;opacity:0}
 a[href^="https://wa.me"].wa-show{visibility:visible;opacity:1;animation:wa-drop 1.4s cubic-bezier(.22,.8,.3,1) both}
 @keyframes wa-drop{0%{opacity:0;transform:translateY(-55vh) rotate(-12deg) scale(1.25)}35%{opacity:1}70%{transform:translateY(8px) rotate(4deg) scale(1)}85%{transform:translateY(-6px) rotate(-2deg)}100%{opacity:1;transform:none}}
+a[href^="https://wa.me"].wa-show.wa-still{animation:none}
 @media (prefers-reduced-motion:reduce){a[href^="https://wa.me"].wa-show{animation:none}}
 </style>
 </head>
@@ -450,9 +451,11 @@ a[href^="https://wa.me"].wa-show{visibility:visible;opacity:1;animation:wa-drop 
   var b=document.querySelector('a[href^="https://wa.me"]'),t=document.getElementById('scroll-track');
   if(!b)return;
   function check(){
-    var done=true;
-    if(t){var r=t.getBoundingClientRect(),d=r.height-window.innerHeight;done=d<=0||-r.top/d>=0.96;}
-    b.classList.toggle('wa-show',done);
+    var f=1;
+    if(t){var r=t.getBoundingClientRect(),d=r.height-window.innerHeight;if(d>0)f=-r.top/d;}
+    var start=f<=0.02,end=f>=0.96;
+    b.classList.toggle('wa-still',start);
+    b.classList.toggle('wa-show',start||end);
   }
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();
 })();
