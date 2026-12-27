@@ -1,7 +1,7 @@
 (() => {
   const TOTAL_FRAMES = 168;
   const FRAME_PREFIX = "frames/ezgif-frame-";
-  const FRAME_EXT = ".jpg";
+  const FRAME_EXT = ".webp";
   const INITIAL_UNLOCK_COUNT = 16; // Reveal stage quickly once early frames + frame 1 are ready
   const PRELOAD_CONCURRENCY = 8;
 
@@ -51,7 +51,7 @@
   }
 
   function frameUrl(index) {
-    return `${FRAME_PREFIX}${padFrame(index + 1)}${FRAME_EXT}`;
+    return `${index < 84 ? "frames/1-frames/" : "frames/2-frames/"}ezgif-frame-${padFrame(index + 1)}${FRAME_EXT}`;
   }
 
   function resizeCanvas() {
