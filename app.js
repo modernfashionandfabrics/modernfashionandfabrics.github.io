@@ -486,17 +486,10 @@
 
   // Search index & live section jump
   const SEARCH_ITEMS = [
-    { label: "Scroll Sequence (168 Frames)", tag: "Sequence", target: "scroll-track", keywords: "animation t-shirt tee shirt olive floating scroll frames" },
-    { label: "Material Study · 320 GSM Cotton", tag: "Craft", target: "craft", keywords: "fabric cotton organic jersey gsm weight earth brown peru" },
-    { label: "Knit Density · Swatch 01", tag: "Craft", target: "craft", keywords: "swatch knit texture combed yarn breathable" },
-    { label: "Collar & Seam · Swatch 02", tag: "Craft", target: "craft", keywords: "ribbed collar shoulder seam stitch 28mm" },
-    { label: "Silhouette & Proportion", tag: "Lookbook", target: "lookbook", keywords: "lookbook model boxy oversized dropped shoulder cropped fit" },
-    { label: "Fit & Size Chart (IN / CM)", tag: "Sizing", target: "sizing", keywords: "size chart measurements chest length shoulder sleeve xs s m l xl xxl inches cm" },
-    { label: "Wearer Reviews (4.9 ★)", tag: "Reviews", target: "reviews", keywords: "reviews rating buyers feedback shrinkage marcus elena devon" },
-    { label: "Wash & Garment Care", tag: "Care", target: "care", keywords: "wash care cold dry detergent laundry" },
-    { label: "Organic Cotton Provenance", tag: "Care", target: "care", keywords: "origin lima peru gots sustainable mill" },
-    { label: "Shipping & 30-Day Exchanges", tag: "Care", target: "care", keywords: "shipping delivery returns exchange 30 days" },
-    { label: "Batch 05 Dispatch Newsletter", tag: "Footer", target: "newsletter-form", keywords: "newsletter email restock batch dispatch subscribe" }
+    { label: "Scroll Sequence", tag: "Sequence", target: "scroll-track", keywords: "animation t-shirt scroll" },
+    { label: "Our Service", tag: "Services", target: "craft", keywords: "garment factory fabric sewing cutting order buyer" },
+    { label: "T-shirts and Pants", tag: "Products", target: "lookbook", keywords: "tshirt t-shirt pants trousers product sample" },
+    { label: "How We Work", tag: "Process", target: "care", keywords: "order fabric purchase cutting sewing process" }
   ];
 
   function jumpToSection(targetId) {
