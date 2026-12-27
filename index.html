@@ -104,6 +104,13 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="stylesheet" href="styles.css?v=3" />
+<style>a[href^="https://wa.me"]:hover{background:#2D2618!important}footer.bg-secondary{padding-bottom:96px!important}</style>
+<style>
+a[href^="https://wa.me"]{visibility:hidden;opacity:0}
+a[href^="https://wa.me"].wa-show{visibility:visible;opacity:1;animation:wa-drop 1.4s cubic-bezier(.22,.8,.3,1) both}
+@keyframes wa-drop{0%{opacity:0;transform:translateY(-55vh) rotate(-12deg) scale(1.25)}35%{opacity:1}70%{transform:translateY(8px) rotate(4deg) scale(1)}85%{transform:translateY(-6px) rotate(-2deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){a[href^="https://wa.me"].wa-show{animation:none}}
+</style>
 </head>
 <body>
   <!-- Subtle initial preload curtain -->
@@ -436,7 +443,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </footer>
   </div>
 
-  <script src="app.js?v=2" defer></script>
-<a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#25D366;color:#0b2e13;font:600 15px/1 sans-serif;padding:14px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none">WhatsApp</a>
+  <script src="app.js?v=3" defer></script>
+<a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#60563B;color:#FBF7F0;border:1px solid rgba(251,247,240,.55);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(45,38,24,.25);text-decoration:none">WhatsApp</a>
+<script>
+(function(){
+  var b=document.querySelector('a[href^="https://wa.me"]'),t=document.getElementById('scroll-track');
+  if(!b)return;
+  function check(){
+    var done=true;
+    if(t){var r=t.getBoundingClientRect(),d=r.height-window.innerHeight;done=d<=0||-r.top/d>=0.96;}
+    b.classList.toggle('wa-show',done);
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();
+})();
+</script>
 </body>
 </html>
