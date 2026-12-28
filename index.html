@@ -123,18 +123,22 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
 </head>
 <body>
 <style>
-#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#f8f5ee;cursor:pointer;animation:sp-out .45s cubic-bezier(.4,0,.2,1) 1.55s forwards}
-#splash .box{animation:sp-in .9s cubic-bezier(.16,1,.3,1) .05s both}
-#splash img{display:block;width:min(72vw,360px);height:auto}
-#splash i{display:block;height:1px;width:200px;background:#60563b55;animation:sp-line .7s cubic-bezier(.16,1,.3,1) .45s both}
-#splash span{font:500 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#60563b;text-align:center;padding:0 20px;animation:sp-text .7s ease .55s both}
-@keyframes sp-in{from{opacity:0;transform:scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#f8f5ee;cursor:pointer;animation:sp-out .5s cubic-bezier(.4,0,.2,1) 2.5s forwards}
+#splash .box{display:grid;animation:sp-push 3s cubic-bezier(.2,.6,.2,1) both}
+#splash img{grid-area:1/1;display:block;width:min(72vw,360px);height:auto}
+#splash .mark{clip-path:inset(0 0 12.5% 0);animation:sp-mark 1.2s cubic-bezier(.22,1,.36,1) .1s both}
+#splash .name{clip-path:inset(87.5% 0 0 0);animation:sp-name .9s cubic-bezier(.22,1,.36,1) .75s both}
+#splash i{display:block;height:1px;width:220px;background:#60563b4d;animation:sp-line .9s cubic-bezier(.65,0,.35,1) 1.1s both}
+#splash span{font:500 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#60563b;text-align:center;padding:0 20px;animation:sp-text .8s ease 1.4s both}
+@keyframes sp-push{from{transform:scale(.97)}to{transform:scale(1.02)}}
+@keyframes sp-mark{from{opacity:0;clip-path:inset(100% 0 12.5% 0);transform:translateY(18px)}to{opacity:1;clip-path:inset(0 0 12.5% 0);transform:none}}
+@keyframes sp-name{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sp-line{from{transform:scaleX(0)}}
 @keyframes sp-text{from{opacity:0;transform:translateY(6px)}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
-<div id="splash" aria-hidden="true" onclick="this.remove()"><div class="box"><img src="assets/logo.png?v=3" alt=""></div><i></i><span>Quality ensures satisfaction</span></div>
+<div id="splash" aria-hidden="true" onclick="this.remove()"><div class="box"><img class="mark" src="assets/logo.png?v=3" alt=""><img class="name" src="assets/logo.png?v=3" alt=""></div><i></i><span>Quality ensures satisfaction</span></div>
 
   <!-- Subtle initial preload curtain -->
   <div id="loader" class="loader" aria-live="polite">
