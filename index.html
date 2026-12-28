@@ -494,5 +494,44 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();
 })();
 </script>
+<style>
+@property --glow-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+#glow-ring{position:fixed;z-index:9999;pointer-events:none;box-sizing:border-box;padding:3px;border-radius:12px;opacity:0;transition:opacity .25s;
+background:conic-gradient(from var(--glow-a),#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+animation:glow-spin 2s linear infinite}
+#glow-ring.on{opacity:1}
+@keyframes glow-spin{to{--glow-a:360deg}}
+</style>
+<script>
+(function(){
+  var ring=document.createElement('div');ring.id='glow-ring';document.body.appendChild(ring);
+  var pick='a,button,figure,dl>div,tr,h2,h3,input',cur=null;
+  function place(){
+    if(!cur)return;
+    var r=cur.getBoundingClientRect();
+    if(!r.width){ring.classList.remove('on');return;}
+    ring.style.left=(r.left-5)+'px';ring.style.top=(r.top-5)+'px';
+    ring.style.width=(r.width+10)+'px';ring.style.height=(r.height+10)+'px';
+  }
+  function show(e){
+    cur=e.target.closest?e.target.closest(pick):null;
+    ring.classList.toggle('on',!!cur);place();
+  }
+  document.addEventListener('pointerover',show);
+  document.addEventListener('pointerdown',show);
+  addEventListener('scroll',place,{passive:true});
+  addEventListener('resize',place);
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(x){
+      if(!x.isIntersecting)return;
+      io.unobserve(x.target);
+      x.target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'});
+    });
+  },{threshold:.15});
+  document.querySelectorAll('#profile figure,#profile dl>div,#profile h2,#profile h3,#profile table').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
