@@ -551,7 +551,6 @@ box-shadow:0 2px 0 #fff8 inset,0 14px 28px #0004,0 0 24px #d9a05b88;transition:b
 #profile figure img,.search-submit{box-shadow:0 14px 30px #0004;border-radius:14px}
 #profile figure{transition:transform .35s ease,filter .35s}
 #profile figure:hover{filter:saturate(1.15) drop-shadow(0 0 16px #d9a05b)}
-#profile h2,#profile h3{color:#2b2112;text-shadow:0 2px 14px #d9a05b88}
 @media (prefers-reduced-motion:reduce){.search-bar,body::after{animation:none}}
 </style>
 <script>
@@ -569,7 +568,6 @@ document.querySelectorAll('#profile figure').forEach(function(f){
 background:linear-gradient(100deg,transparent,#fffc,transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 .search-bar,footer{position:relative;overflow:hidden}
 @keyframes shine{0%,35%{left:-60%}100%{left:160%}}
-#profile h2,main h2:not(.beat-title){background:linear-gradient(100deg,#2b2112 30%,#d9912f 45%,#ffe2a8 50%,#d9912f 55%,#2b2112 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none;animation:shimmer 4s linear infinite}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
 #profile dl>div,#profile tbody tr,main article{background-image:linear-gradient(160deg,#ffffffb3,#ffffff1a 45%,#ffffff55);box-shadow:inset 0 1px 0 #fff,0 8px 20px #6b4a1f22;border-radius:12px;padding-left:14px;padding-right:14px;transition:translate .3s,box-shadow .3s}
 #profile dl>div:hover,main article:hover{translate:0 -5px;box-shadow:inset 0 1px 0 #fff,0 18px 34px #6b4a1f44,0 0 22px #e8a94a88}
@@ -589,6 +587,14 @@ background:linear-gradient(100deg,transparent,#fffc,transparent);transform:skewX
 body,p,li,td,dt,dd,a,button,input,figcaption,span:not([class*="symbol"]):not([class*="icon"]){font-family:'Inter',system-ui,sans-serif!important}
 h1,h2,h3,.beat-title,h1 span,h2 span{font-family:'Playfair Display',Georgia,serif!important;letter-spacing:0}
 p,dd,td{line-height:1.65}
+</style>
+<style>
+.orb,body::after{display:none!important}
+#profile figure:hover{filter:none}
+#profile h3{text-shadow:none}
+#profile dl>div:hover,main article:hover{box-shadow:inset 0 1px 0 #fff,0 14px 28px #6b4a1f33}
+.search-bar{box-shadow:0 2px 0 #fff8 inset,0 12px 24px #0003}
+.search-bar:focus-within{box-shadow:0 18px 36px #0004}
 </style>
 </body>
 </html>
