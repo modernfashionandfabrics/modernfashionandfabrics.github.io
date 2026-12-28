@@ -115,16 +115,15 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
 </head>
 <body>
 <style>
-#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(circle at 50% 45%,#fdfaf5,#e6ded0);cursor:pointer;animation:sp-up .9s cubic-bezier(.76,0,.24,1) 3.7s forwards}
-#splash .box{animation:sp-wipe 1.6s cubic-bezier(.65,0,.35,1) .3s both,sp-settle 3.4s cubic-bezier(.2,.7,.2,1) .3s both}
-#splash img{display:block;width:min(64vw,300px);height:auto}
+#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(circle at 50% 45%,#fdfaf5,#e6ded0);cursor:pointer;animation:sp-out 1.3s cubic-bezier(.45,0,.25,1) 3.4s forwards}
+#splash .box{animation:sp-in 2.2s cubic-bezier(.22,.61,.36,1) .2s both}
+#splash img{display:block;width:min(80vw,400px);height:auto}
 #splash i{display:block;height:1px;width:260px;background:linear-gradient(90deg,transparent,#60563b,transparent);animation:sp-line 1.4s cubic-bezier(.65,0,.35,1) 1.5s both}
 #splash span{font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#60563b;text-align:center;padding:0 20px;animation:sp-text 1.3s ease 1.9s both}
-@keyframes sp-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes sp-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes sp-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes sp-line{from{transform:scaleX(0)}}
 @keyframes sp-text{from{opacity:0;letter-spacing:.7em}}
-@keyframes sp-up{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
 <div id="splash" aria-hidden="true" onclick="this.remove()"><div class="box"><img src="assets/logo.png?v=3" alt=""></div><i></i><span>Quality ensures satisfaction</span></div>
@@ -534,7 +533,7 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
   }
   function show(e){
     var sb=document.querySelector('.search-bar');
-    cur=sb&&sb.contains(document.activeElement)?sb:(e.target.closest?e.target.closest('.search-bar,'+pick):null);
+    cur=e.target.closest?e.target.closest(pick):null;
     if(cur&&cur.closest('.search-bar'))cur=null;
     ring.classList.toggle('on',!!cur);place();
   }
@@ -661,18 +660,26 @@ dd{font-size:1rem!important;font-weight:400!important}
 </style>
 <style>
 #strip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#strip rect{x:2px;y:2px;width:calc(100% - 4px);height:calc(100% - 4px);rx:22px;ry:22px;fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:16 84;animation:strip 3s linear infinite}
-@keyframes strip{from{stroke-dashoffset:var(--o)}to{stroke-dashoffset:calc(var(--o) - 100)}}
-@media (prefers-reduced-motion:reduce){#strip rect{animation:none}}
+#strip rect{x:1.5px;y:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);fill:none;stroke-width:2}
+.search-bar{border-color:transparent!important}
+#strip .base{stroke:#cfc6ae}
+#strip .light{stroke:#e6d6ac;stroke-linecap:round;stroke-dasharray:22 78;animation:strip 4s linear infinite}
+@keyframes strip{to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){#strip .light{display:none}}
+#strip .light{display:none}
+.search-bar,.search-bar:focus-within{box-shadow:0 4px 12px #0001!important}
 </style>
 <script>
 (function(){
   var bar=document.querySelector('.search-bar');if(!bar)return;
   var NS='http://www.w3.org/2000/svg',v=document.createElementNS(NS,'svg');v.id='strip';
-  ['#60563b','#7d7150','#a3946c','#c2b189'].forEach(function(c,i){
-    var r=document.createElementNS(NS,'rect');r.setAttribute('pathLength','100');r.style.stroke=c;r.style.filter='drop-shadow(0 0 5px '+c+')';r.style.setProperty('--o',i*16);v.appendChild(r);
+  ['base','light'].forEach(function(n){
+    var r=document.createElementNS(NS,'rect');r.setAttribute('pathLength','100');r.setAttribute('class',n);v.appendChild(r);
   });
   bar.appendChild(v);
+  function fit(){var x=Math.max(0,bar.clientHeight/2-1.5)+'px';[].forEach.call(v.children,function(r){r.style.rx=x;r.style.ry=x;});}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(bar);
 })();
 </script>
 </body>
