@@ -632,15 +632,5 @@ dd{font-size:1rem!important;font-weight:400!important}
   [].forEach.call(t.rows,function(r){io.observe(r);});
 })();
 </script>
-<style>
-@keyframes flow{to{background-position:-200% 0}}
-#profile h2::after,#profile h3::after{content:"";display:block;height:4px;width:110px;margin-top:6px;border-radius:4px;
-background:linear-gradient(90deg,#60563b,#c96f4a,#e8a94a,#8a9a4a,#60563b);background-size:200% 100%;animation:flow 3s linear infinite}
-.search-submit,#profile tbody tr:last-child td{background:linear-gradient(90deg,#60563b,#a4603f,#b8862f,#66743a,#60563b)!important;background-size:200% 100%!important;color:#fff!important;animation:flow 5s linear infinite}
-#profile tbody tr:hover td{background:linear-gradient(90deg,#60563b,#a4603f,#60563b)!important;background-size:200% 100%!important;animation:flow 2s linear infinite}
-#profile dt{animation:tint 6s ease-in-out infinite alternate}
-@keyframes tint{0%{color:#60563b}50%{color:#a4522f}100%{color:#5d7030}}
-@media (prefers-reduced-motion:reduce){.search-submit,#profile td,#profile dt{animation:none!important}}
-</style>
 </body>
 </html>
