@@ -563,5 +563,26 @@ document.querySelectorAll('#profile figure').forEach(function(f){
   f.addEventListener('pointerleave',function(){f.style.transform='';});
 });
 </script>
+<style>
+#profile figure{position:relative;overflow:hidden;border-radius:14px}
+#profile figure::after,.search-bar::after,footer::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+background:linear-gradient(100deg,transparent,#fffc,transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.search-bar,footer{position:relative;overflow:hidden}
+@keyframes shine{0%,35%{left:-60%}100%{left:160%}}
+#profile h2,main h2:not(.beat-title){background:linear-gradient(100deg,#2b2112 30%,#d9912f 45%,#ffe2a8 50%,#d9912f 55%,#2b2112 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none;animation:shimmer 4s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+#profile dl>div,#profile tbody tr,main article{background-image:linear-gradient(160deg,#ffffffb3,#ffffff1a 45%,#ffffff55);box-shadow:inset 0 1px 0 #fff,0 8px 20px #6b4a1f22;border-radius:12px;padding-left:14px;padding-right:14px;transition:translate .3s,box-shadow .3s}
+#profile dl>div:hover,main article:hover{translate:0 -5px;box-shadow:inset 0 1px 0 #fff,0 18px 34px #6b4a1f44,0 0 22px #e8a94a88}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:49;filter:blur(30px);opacity:.28;mix-blend-mode:multiply;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{translate:18vw -22vh;scale:1.4}}
+@media (prefers-reduced-motion:reduce){*::before,*::after,h2,.orb{animation:none!important}}
+</style>
+<script>
+[['#e8a94a','-60px','70%'],['#c96f4a','75%','15%'],['#8a9a4a','60%','80%']].forEach(function(o,i){
+  var d=document.createElement('div');d.className='orb';
+  d.style.cssText='width:220px;height:220px;background:'+o[0]+';left:'+o[1]+';top:'+o[2]+';animation-delay:-'+i*4+'s';
+  document.body.appendChild(d);
+});
+</script>
 </body>
 </html>
