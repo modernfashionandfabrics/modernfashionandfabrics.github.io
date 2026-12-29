@@ -95,6 +95,11 @@
 
     ctx.fillStyle = "#e0dad2";
     ctx.fillRect(0, 0, cssWidth, cssHeight);
+    // Portrait phones: stretch the frame's top and bottom edges so the studio wall and floor fill the screen
+    if (offsetY > 0) {
+      ctx.drawImage(img, 0, 0, iw, 2, offsetX, 0, drawW, offsetY + 1);
+      ctx.drawImage(img, 0, ih - 2, iw, 2, offsetX, offsetY + drawH - 1, drawW, cssHeight - offsetY - drawH + 1);
+    }
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
   }
 

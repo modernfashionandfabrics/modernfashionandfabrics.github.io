@@ -137,6 +137,23 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
 </style>
 <script>try{if(localStorage.getItem('mff-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style id="theme-vars">:root{--c-primary:91 82 59;--c-on-primary:250 248 244;--c-secondary:55 48 27;--c-on-secondary:250 248 244;--c-accent:158 86 36;--c-on-accent:250 248 244;--c-surface:244 241 234;--c-on-surface:45 38 24;--c-surface-container-low:250 248 244;--c-surface-container:230 223 209;--c-surface-container-high:210 197 168;--c-on-surface-variant:95 94 89;--c-outline:129 118 93;--c-outline-variant:205 198 185;--c-error:186 26 26;--c-on-error:255 255 255;--c-success:46 90 54;--c-on-success:255 255 255;--c-warning:138 83 0;--c-on-warning:255 255 255;}html.dark{--c-primary:27 23 16;--c-on-primary:250 248 244;--c-secondary:7 6 5;--c-on-secondary:250 248 244;--c-accent:214 175 110;--c-on-accent:250 248 244;--c-surface:11 10 8;--c-on-surface:244 237 222;--c-surface-container-low:20 18 14;--c-surface-container:15 14 11;--c-surface-container-high:214 201 170;--c-on-surface-variant:181 171 150;--c-outline:166 140 88;--c-outline-variant:58 49 32;--c-error:186 26 26;--c-on-error:255 255 255;--c-success:46 90 54;--c-on-success:255 255 255;--c-warning:138 83 0;--c-on-warning:255 255 255;}</style>
+<style id="dark-early">
+html.dark{background:#0b0a08}
+html.dark #splash{background:#0b0a08!important}
+html.dark #splash img{filter:brightness(1.75) saturate(.9)}
+html.dark #splash span{color:#e6cf9c!important}
+html.dark #splash i{background:#e6cf9c4d!important}
+@media (max-width:1080px){
+  html.dark .beat{background:linear-gradient(160deg,rgba(30,25,16,.9),rgba(10,9,7,.86))!important;border:1px solid rgba(214,175,110,.4)!important;box-shadow:0 18px 40px #0008!important}
+  html.dark .beat .beat-title{color:#f3e2bb!important}
+  html.dark .beat .beat-copy{color:#e8dfca!important}
+  html.dark .beat .step-index{color:#d6af6e!important}
+}
+@media (max-width:640px){
+  #clean-toggle{display:none!important}
+  .sequence-headline{letter-spacing:-.01em}
+}
+</style>
 </head>
 <body>
 <style>
@@ -521,7 +538,7 @@ a[href^="https://wa.me"].wa-show.wa-still{animation:none}
       </footer>
   </div>
 
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=6" defer></script>
 <a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#60563B;color:#FBF7F0;border:1px solid rgba(251,247,240,.55);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(45,38,24,.25);text-decoration:none">WhatsApp</a>
 <script>
 (function(){
