@@ -2,7 +2,9 @@
   const TOTAL_FRAMES = 168;
   const FRAME_PREFIX = "frames/ezgif-frame-";
   const FRAME_EXT = ".webp";
-  const INITIAL_UNLOCK_COUNT = 90; // Unlock only when every second frame is ready, so early scrolling is smooth
+  // Phones load every second frame: half the data and memory
+  const LITE = window.matchMedia("(max-width: 700px)").matches || !!(navigator.connection && navigator.connection.saveData);
+  const INITIAL_UNLOCK_COUNT = LITE ? 45 : 90;
   const PRELOAD_CONCURRENCY = 8;
 
   const canvas = document.getElementById("frame-canvas");
@@ -34,6 +36,10 @@
   const frames = new Array(TOTAL_FRAMES);
   const loaded = new Array(TOTAL_FRAMES).fill(false);
   let loadedCount = 0;
+  let loadTotal = TOTAL_FRAMES;
+  let needsRender = true; // redraw only when something changed
+  let renderedProgress = -1;
+  let renderedScroll = -1;
   let lastDrawnIndex = -1;
 
   let targetProgress = 0;
@@ -128,10 +134,10 @@
   }
 
   function updatePreloadUI() {
-    const ratio = loadedCount / TOTAL_FRAMES;
+    const ratio = loadedCount / loadTotal;
     const pct = Math.round(ratio * 100);
     loaderBar.style.width = `${pct}%`;
-    loaderText.textContent = `${loadedCount} / ${TOTAL_FRAMES}`;
+    loaderText.textContent = `${loadedCount} / ${loadTotal}`;
 
     if (loaded[0] && loadedCount >= INITIAL_UNLOCK_COUNT) {
       loader.classList.add("is-ready");
@@ -147,6 +153,7 @@
         frames[index] = img;
         loaded[index] = true;
         loadedCount++;
+        needsRender = true;
         updatePreloadUI();
         if (index === 0 || lastDrawnIndex === -1) {
           drawBestAvailable(Math.round(smoothProgress * (TOTAL_FRAMES - 1)), true);
@@ -177,12 +184,13 @@
     push(TOTAL_FRAMES - 1);
     for (let i = 0; i < TOTAL_FRAMES; i += 4) push(i);
     for (let i = 0; i < TOTAL_FRAMES; i += 2) push(i);
-    for (let i = 0; i < TOTAL_FRAMES; i++) push(i);
+    if (!LITE) for (let i = 0; i < TOTAL_FRAMES; i++) push(i);
     return order;
   }
 
   function startPreloading() {
     const queue = buildLoadOrder();
+    loadTotal = queue.length;
     let cursor = 0;
 
     async function worker() {
@@ -344,6 +352,8 @@
     }
   }
 
+  window.addEventListener("resize", () => { needsRender = true; }, { passive: true });
+
   function onScroll() {
     if (!isAutoPlaying) {
       targetProgress = readScrollProgress();
@@ -434,10 +444,16 @@
       Math.min(TOTAL_FRAMES - 1, Math.round(smoothProgress * (TOTAL_FRAMES - 1)))
     );
 
-    drawBestAvailable(frameIndex);
-    updateHUD(smoothProgress, frameIndex);
-    updateBeats(smoothProgress);
-    updateChromeVisibility();
+    // Do nothing while the page is still, so the phone can rest
+    if (needsRender || smoothProgress !== renderedProgress || window.scrollY !== renderedScroll) {
+      drawBestAvailable(frameIndex);
+      updateHUD(smoothProgress, frameIndex);
+      updateBeats(smoothProgress);
+      updateChromeVisibility();
+      needsRender = false;
+      renderedProgress = smoothProgress;
+      renderedScroll = window.scrollY;
+    }
 
     requestAnimationFrame(tick);
   }
