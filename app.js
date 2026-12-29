@@ -2,7 +2,7 @@
   const TOTAL_FRAMES = 168;
   const FRAME_PREFIX = "frames/ezgif-frame-";
   const FRAME_EXT = ".webp";
-  const INITIAL_UNLOCK_COUNT = 16; // Reveal stage quickly once early frames + frame 1 are ready
+  const INITIAL_UNLOCK_COUNT = 90; // Unlock only when every second frame is ready, so early scrolling is smooth
   const PRELOAD_CONCURRENCY = 8;
 
   const canvas = document.getElementById("frame-canvas");
@@ -131,7 +131,8 @@
     return new Promise((resolve) => {
       const img = new Image();
       img.decoding = "async";
-      img.onload = () => {
+      img.onload = async () => {
+        try { await img.decode(); } catch (e) {} // decode before first draw to avoid stutter
         frames[index] = img;
         loaded[index] = true;
         loadedCount++;
