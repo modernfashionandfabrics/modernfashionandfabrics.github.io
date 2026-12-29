@@ -17,6 +17,7 @@
   const cleanToggle = document.getElementById("clean-toggle");
   const replayBtn = document.getElementById("replay-btn");
   const subheadline = document.getElementById("sequence-subheadline");
+  const headline = document.querySelector(".sequence-headline");
   const sequenceSearch = document.getElementById("sequence-search");
   const searchForm = document.getElementById("sequence-search-form");
   const searchInput = document.getElementById("sequence-search-input");
@@ -223,19 +224,6 @@
   }
 
   function updateBeats(p) {
-    // Fade subheadline smoothly so it is completely gone at 30% scroll
-    if (subheadline) {
-      let subAlpha = 1;
-      if (p >= 0.3) {
-        subAlpha = 0;
-      } else if (p > 0.14) {
-        const t = (p - 0.14) / (0.3 - 0.14);
-        subAlpha = 1 - t * t * (3 - 2 * t);
-      }
-      subheadline.style.opacity = subAlpha.toFixed(3);
-      subheadline.style.transform = `translateY(${((1 - subAlpha) * -10).toFixed(1)}px)`;
-    }
-
     // Fade opening scroll cue once user begins scrolling
     if (scrollCue) {
       let cueAlpha = 1;
@@ -262,6 +250,12 @@
       } else if (p > 0.89) {
         const t = (p - 0.89) / (0.96 - 0.89);
         searchAlpha = t * t * (3 - 2 * t);
+      }
+      // Company name and tagline leave and return together with the search bar
+      for (const el of [headline, subheadline]) {
+        if (!el) continue;
+        el.style.opacity = searchAlpha.toFixed(3);
+        el.style.transform = `translateY(${((1 - searchAlpha) * -10).toFixed(1)}px)`;
       }
       sequenceSearch.style.opacity = searchAlpha.toFixed(3);
       sequenceSearch.style.transform = `translateY(${((1 - searchAlpha) * -8).toFixed(1)}px)`;
