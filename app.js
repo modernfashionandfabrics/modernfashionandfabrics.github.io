@@ -55,9 +55,15 @@
   }
 
   function resizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cssWidth = window.innerWidth;
-    cssHeight = window.innerHeight;
+    // The frames are 1280x720, so a higher pixel ratio only costs speed
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const nextWidth = canvas.clientWidth || window.innerWidth;
+    const nextHeight = canvas.clientHeight || window.innerHeight;
+    // Phones fire resize while the address bar slides; skip it so the shirt does not jump
+    if (nextWidth === cssWidth && nextHeight === cssHeight && nextDpr === dpr) return;
+    dpr = nextDpr;
+    cssWidth = nextWidth;
+    cssHeight = nextHeight;
     canvas.width = Math.max(1, Math.round(cssWidth * dpr));
     canvas.height = Math.max(1, Math.round(cssHeight * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
