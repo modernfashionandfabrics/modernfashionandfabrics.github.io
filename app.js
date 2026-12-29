@@ -63,7 +63,7 @@
 
   function resizeCanvas() {
     // The frames are 1280x720, so a higher pixel ratio only costs speed
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const nextDpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.5);
     const nextWidth = canvas.clientWidth || window.innerWidth;
     const nextHeight = canvas.clientHeight || window.innerHeight;
     // Phones fire resize while the address bar slides; skip it so the shirt does not jump
@@ -75,13 +75,13 @@
     canvas.height = Math.max(1, Math.round(cssHeight * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    ctx.imageSmoothingQuality = LITE ? "low" : "high";
     drawBestAvailable(Math.round(smoothProgress * (TOTAL_FRAMES - 1)), true);
   }
 
   function drawImageCover(img) {
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
 
     const canvasRatio = cssWidth / cssHeight;
@@ -145,13 +145,24 @@
     }
   }
 
+  // Phones drop decoded pictures and unpack them again mid-scroll; a small bitmap stays ready
+  async function toBitmap(img) {
+    if (!window.createImageBitmap) return img;
+    try {
+      const bmp = await createImageBitmap(img, { resizeWidth: 896, resizeHeight: 504, resizeQuality: "medium" });
+      if (bmp.width === 896) return bmp;
+      bmp.close(); // browser ignored the resize: full size would use too much memory
+    } catch (e) {}
+    return img;
+  }
+
   function loadSingleFrame(index) {
     return new Promise((resolve) => {
       const img = new Image();
       img.decoding = "async";
       img.onload = async () => {
         try { await img.decode(); } catch (e) {} // decode before first draw to avoid stutter
-        frames[index] = img;
+        frames[index] = LITE ? await toBitmap(img) : img;
         loaded[index] = true;
         loadedCount++;
         needsRender = true;
@@ -208,7 +219,7 @@
   }
 
   function getMaxScroll() {
-    return Math.max(1, scrollTrack.offsetHeight - window.innerHeight);
+    return Math.max(1, scrollTrack.offsetHeight - (cssHeight || window.innerHeight));
   }
 
   function readScrollProgress() {
@@ -427,7 +438,7 @@
       }
     }
 
-    const lerpFactor = prefersReducedMotion || isAutoPlaying ? 1 : 0.14;
+    const lerpFactor = prefersReducedMotion || isAutoPlaying ? 1 : LITE ? 0.28 : 0.14;
     smoothProgress += (targetProgress - smoothProgress) * lerpFactor;
     if (Math.abs(targetProgress - smoothProgress) < 0.00015) {
       smoothProgress = targetProgress;
