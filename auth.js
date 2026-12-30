@@ -234,7 +234,6 @@
       field("acc-new", "New password (at least 6 characters)", "password", "new-password") +
       '<p class="auth-switch"><button type="button" id="acc-forgot" class="auth-link">Forgot it? Email me a reset link</button></p>',
       "Change password") +
-    '<details id="acc-lang-box"><summary>Language</summary></details>' +
     section("acc-delete-box", "Delete account",
       '<p class="auth-hint">This removes your account permanently. It cannot be undone.</p>' +
       '<div id="acc-del-pass-row">' + field("acc-del-pass", "Your password", "password", "current-password") + "</div>" +
@@ -427,17 +426,14 @@
   langStyle.textContent = "html[lang=bn] body,html[lang=bn] body *:not(svg):not(path):not(.sequence-headline){font-family:'Hind Siliguri',sans-serif!important}" +
     "html[lang=bn] body *,html[lang=hi] body *,html[lang=ar] body *{letter-spacing:0!important}" +
     "html[lang=ar] p,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] dd,html[lang=ar] li{direction:rtl}" +
-    ".lang-select{font:500 12px Inter,sans-serif;cursor:pointer;max-width:96px;padding:6px 8px;color:inherit}" +
-    ".lang-select option,#account-panel select option{color:#2d2618;background:#fff}" +
-    "#account-panel select{width:100%;margin-bottom:14px;padding:10px;border:1px solid rgba(96,86,59,.35);border-radius:8px;background:transparent;color:inherit;font:400 15px Inter,sans-serif}";
-  // Phones: language and sign in become round icon buttons so the menu stays on screen
+    "#clean-toggle{display:none!important}#lang-row select option{color:#2d2618;background:#fff}" +
+    "#lang-row select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid rgba(96,86,59,.35);border-radius:8px;background:transparent;color:inherit;font:400 15px Inter,sans-serif}";
+  // Phones: sign in becomes a round icon button so the menu stays on screen
   function icon(path) {
     return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#8a7d55" stroke-width="1.7" stroke-linecap="round">' + path + "</svg>") + '")';
   }
   langStyle.textContent += "@media (max-width:640px){" +
-    ".topbar .lang-select,.topbar #auth-open{width:38px!important;min-width:38px!important;height:38px;padding:0!important;border-radius:50%;font-size:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:20px!important}" +
-    ".topbar .lang-select{-webkit-appearance:none;appearance:none;color:transparent;background-image:" + icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>') + "!important}" +
-    ".topbar .lang-select option{font-size:15px}" +
+    ".topbar #auth-open{width:38px!important;min-width:38px!important;height:38px;padding:0!important;border-radius:50%;font-size:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:20px!important}" +
     ".topbar #auth-open{background-image:" + icon('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/>') + "!important}}";
   document.head.appendChild(langStyle);
 
@@ -449,11 +445,13 @@
     sel.addEventListener("change", function () { setLang(sel.value); });
     return sel;
   }
-  var topSelect = makeSelect("icon-pill lang-select lang-toggle");
-  var actions = document.querySelector(".topbar-actions");
-  if (actions) actions.insertBefore(topSelect, actions.firstChild);
+  // Language lives inside the sign-in / account window, not in the top bar
+  var langRow = document.createElement("div");
+  langRow.id = "lang-row";
+  langRow.innerHTML = '<label class="auth-label">Language</label>';
   var panelSelect = makeSelect("lang-panel");
-  $("acc-lang-box").appendChild(panelSelect);
+  langRow.firstChild.appendChild(panelSelect);
+  signedIn.parentNode.appendChild(langRow);
 
   var fontAdded = false;
   var loading = null;
@@ -478,7 +476,7 @@
       document.head.appendChild(link);
     }
     document.documentElement.lang = lang;
-    topSelect.value = panelSelect.value = lang;
+    panelSelect.value = lang;
     translate(document.body);
     translatePlaceholders();
   }
