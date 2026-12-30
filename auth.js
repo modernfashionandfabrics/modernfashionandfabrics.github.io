@@ -144,6 +144,8 @@
   fbBtn.id = "auth-facebook";
   fbBtn.className = "auth-google";
   fbBtn.style.marginTop = "10px";
+  var FACEBOOK_READY = false; // set to true after the Facebook app is set up in Firebase
+  if (!FACEBOOK_READY) fbBtn.style.display = "none";
   fbBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.5 24v-8.6h2.8l.5-3.4h-3.3V9.8c0-1 .5-1.8 1.9-1.8h1.5V5.1s-1.2-.2-2.4-.2c-2.5 0-4 1.5-4 4.2V12H7.7v3.4h2.8V24z"/></svg><span>Sign in with Facebook</span>';
   googleBtn.parentNode.insertBefore(fbBtn, googleBtn.nextSibling);
   fbBtn.addEventListener("click", function () {
