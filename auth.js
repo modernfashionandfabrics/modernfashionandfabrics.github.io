@@ -435,6 +435,8 @@
   langStyle.textContent += "@media (max-width:640px){" +
     ".topbar #auth-open{width:38px!important;min-width:38px!important;height:38px;padding:0!important;border-radius:50%;font-size:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:20px!important}" +
     ".topbar #auth-open{background-image:" + icon('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/>') + "!important}}";
+  // Sign in stays in the top bar on the whole page, not only during the shirt animation
+  langStyle.textContent += "body.past-sequence #auth-open{display:inline-flex!important;align-items:center;justify-content:center;opacity:1!important;visibility:visible!important;pointer-events:auto!important}";
   document.head.appendChild(langStyle);
 
   function makeSelect(cls) {
