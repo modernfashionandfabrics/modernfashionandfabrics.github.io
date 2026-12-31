@@ -461,7 +461,7 @@
     if (window.MFF_LANGS) return Promise.resolve();
     if (!loading) loading = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "languages.js?v=1";
+      s.src = "languages.js?v=2";
       s.onload = resolve;
       s.onerror = function () { loading = null; s.remove(); reject(); };
       document.head.appendChild(s);
@@ -496,6 +496,18 @@
     });
   }).observe(document.body, { subtree: true, childList: true, characterData: true });
   if (lang !== "en") setLang(lang); else apply();
+
+  // ---- Android app download (shown only once the APK file is on the site) ----
+  var APK = "ModernFashion.apk";
+  fetch(APK, { method: "HEAD", cache: "no-store" }).then(function (res) {
+    var mapLink = document.querySelector('a[href*="maps.app.goo.gl"]');
+    if (!res.ok || !mapLink || window.matchMedia("(display-mode: standalone)").matches) return;
+    var box = document.createElement("p");
+    box.style.cssText = "margin:18px 0;flex-basis:100%;width:100%";
+    box.innerHTML = '<a href="' + APK + '" download style="display:inline-block;padding:12px 22px;border-radius:999px;background:#60563b;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none">Download Android App</a>';
+    var line = mapLink.closest("p") || mapLink;
+    line.parentNode.insertBefore(box, line.nextSibling);
+  }).catch(function () {});
 
   // ---- Auth state ----
   if (auth) auth.onAuthStateChanged(function (user) {
