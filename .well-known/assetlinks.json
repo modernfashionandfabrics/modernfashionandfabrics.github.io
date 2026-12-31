@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.modernfashionandfabrics.twa",
+    "sha256_cert_fingerprints": ["B9:89:99:BD:80:EA:CF:9F:6A:94:49:42:C7:FD:4E:B8:26:93:A4:3D:2F:B1:93:27:B2:8B:0F:59:20:2E:EC:18"]
+  }
+}]
