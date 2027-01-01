@@ -159,6 +159,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @supports not (animation-timeline:view()){#progress{display:none}}
 @media (prefers-reduced-motion:reduce){#progress{display:none}}
 </style>
+<style id="lb-marker">
+/* marker stroke under the slogan */
+#sequence-subheadline{width:-moz-fit-content;width:fit-content;margin-left:auto!important;margin-right:auto!important;padding:0 6px;
+  background:linear-gradient(104deg,rgba(176,150,92,.45),rgba(176,150,92,.6)) 0 88%/100% .42em no-repeat;animation:marker 1s .9s cubic-bezier(.6,0,.2,1) backwards}
+@keyframes marker{from{background-size:0 .42em}}
+img.zoomable{cursor:zoom-in}
+#lightbox{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(24,20,12,.94);color:#F4F1EA;touch-action:pan-y pinch-zoom}
+#lightbox[open]{display:flex;align-items:center;justify-content:center}
+#lightbox::backdrop{background:transparent}
+#lightbox img{max-width:94%;max-height:82%;object-fit:contain;border-radius:8px;animation:lbin .22s ease}
+@keyframes lbin{from{opacity:0;scale:.92}}
+#lightbox button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,241,234,.16);color:#F4F1EA;font-size:24px;line-height:1;cursor:pointer}
+#lightbox .x{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
+#lightbox .p,#lightbox .n{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#lightbox .p{left:20px}#lightbox .n{right:20px}
+#lightbox p{position:absolute;left:76px;right:76px;bottom:calc(32px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px}
+@media (prefers-reduced-motion:reduce){#sequence-subheadline,#lightbox img{animation:none}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -987,6 +1005,37 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   if(open&&box)open.addEventListener("click",function(){
     M.animate(box,{opacity:[0,1],scale:[.86,1],y:[40,0]},{type:"spring",stiffness:300,damping:24});
   });
+})();
+</script>
+<script>
+// tap a photo to see it large; arrows or swipe to move between photos
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('img[src^="factory-"],img[src^="assets/3-photos/"]'));
+  var d=document.createElement("dialog");if(!imgs.length||!d.showModal)return;
+  d.id="lightbox";d.setAttribute("aria-label","Photo viewer");
+  d.innerHTML='<button class="x" aria-label="Close">&times;</button><img alt=""><button class="p" aria-label="Previous photo">&lsaquo;</button><p></p><button class="n" aria-label="Next photo">&rsaquo;</button>';
+  document.body.appendChild(d);
+  var big=d.querySelector("img"),cap=d.querySelector("p"),list=[],i=0,x=null;
+  function show(k){i=(k+list.length)%list.length;big.src=list[i].currentSrc||list[i].src;big.alt=list[i].alt;cap.textContent=(i+1)+" / "+list.length}
+  function open(img){
+    list=imgs.filter(function(m){return m.offsetParent!==null&&!(m.complete&&!m.naturalWidth)});
+    var k=list.indexOf(img);if(k<0)return;show(k);d.showModal();document.documentElement.style.overflow="hidden";
+    history.pushState({lb:1},"");
+  }
+  imgs.forEach(function(m){
+    m.classList.add("zoomable");m.tabIndex=0;m.setAttribute("role","button");
+    m.addEventListener("click",function(){open(m)});
+    m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(m)}});
+  });
+  d.addEventListener("close",function(){document.documentElement.style.overflow="";if(history.state&&history.state.lb)history.back()});
+  addEventListener("popstate",function(){if(d.open)d.close()}); // phone back button closes the photo
+  d.addEventListener("click",function(e){
+    var c=e.target.className;
+    if(c==="p")show(i-1);else if(c==="n")show(i+1);else if(e.target!==big)d.close();
+  });
+  d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
+  d.addEventListener("touchstart",function(e){x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  d.addEventListener("touchend",function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))},{passive:true});
 })();
 </script>
 </body>
