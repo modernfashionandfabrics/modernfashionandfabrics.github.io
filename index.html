@@ -164,7 +164,7 @@ img.zoomable{cursor:zoom-in}
 #lightbox{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(24,20,12,.94);color:#F4F1EA;touch-action:pan-y pinch-zoom}
 #lightbox[open]{display:flex;align-items:center;justify-content:center}
 #lightbox::backdrop{background:transparent}
-#lightbox img{max-width:94%;max-height:82%;object-fit:contain;border-radius:8px;animation:lbin .22s ease}
+#lightbox img{max-width:94%;max-height:82%;object-fit:contain;border-radius:8px}
 @keyframes lbin{from{opacity:0;scale:.92}}
 #lightbox button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,241,234,.16);color:#F4F1EA;font-size:24px;line-height:1;cursor:pointer}
 #lightbox .x{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
@@ -223,6 +223,45 @@ addEventListener("DOMContentLoaded",function(){
   },100);
 });
 </script>
+<style id="ten">
+/* 7 number roll */
+#stats b{line-height:1.2}
+#stats b span{font-size:inherit!important;opacity:1!important;margin:0!important;display:inline-block}
+#stats b .digit{display:inline-block!important;height:1.2em;overflow:hidden;vertical-align:top;margin:0}
+#stats b .reel{display:block!important;margin:0;transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+#stats b .reel span,#stats b .sep{display:inline-block;height:1.2em;margin:0;font-size:1em;opacity:1;vertical-align:top}
+#stats b .reel span{display:block!important}
+#stats b span{font-family:inherit!important}
+/* 1 skeleton handoff */
+img.sk{background:#8c7a4e2e;animation:sk 1.1s ease-in-out infinite alternate;color:transparent}
+@keyframes sk{from{opacity:.55}to{opacity:1}}
+img.sk-done{animation:skin .45s ease}
+@keyframes skin{from{opacity:.2}}
+/* 2 tap pill glide */
+#tabbar svg{position:relative;z-index:1}
+#tabbar.glide button.on svg{background:none}
+#pill{position:absolute;top:0;left:0;width:44px;height:26px;border-radius:13px;background:#60563b26;pointer-events:none;transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
+html.dark #pill{background:#e6cf9c26}
+/* 8 stack recede (phones) */
+@media (max-width:767px){
+  #photo-stack{display:block!important}
+  #photo-stack>figure{position:sticky!important;top:96px!important;margin:0 0 20px!important;padding:8px 8px 10px;border-radius:14px;background:#f4f1ea;border:1px solid #8c7a4e40;transform-origin:50% 0;transition:scale .3s ease;will-change:scale}
+  #photo-stack>figure.back{scale:.93}
+  html.dark #photo-stack>figure{background:#1d1912}
+}
+/* 9 hold to confirm */
+#acc-delete-box .auth-submit{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#acc-delete-box .auth-submit::before{content:"";position:absolute;inset:0;background:#0004;transform:scaleX(0);transform-origin:0 50%}
+#acc-delete-box .auth-submit.holding::before{transform:scaleX(1);transition:transform 1.2s linear}
+#acc-delete-box .auth-submit::after{content:" (press and hold)";font-size:.8em;opacity:.8}
+/* 10 button to progress */
+.auth-submit.loading,.auth-submit:disabled{position:relative;overflow:hidden;color:transparent!important;pointer-events:none}
+.auth-submit.loading::before,.auth-submit:disabled::before{content:""!important;position:absolute!important;left:12%;right:auto;top:calc(50% - 2px);bottom:auto;width:76%;height:4px;border-radius:2px;transform:none!important;transition:none!important;
+  background:linear-gradient(90deg,transparent,#fff,transparent) 0 0/40% 100% no-repeat,#ffffff40!important;animation:prog 1s linear infinite}
+.auth-submit.loading::after,.auth-submit:disabled::after{content:none!important}
+@keyframes prog{from{background-position:-70% 0}to{background-position:170% 0}}
+@media (prefers-reduced-motion:reduce){img.sk,img.sk-done{animation:none}#pill{transition:none}#stats b .reel{transition:none}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1063,10 +1102,26 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   d.innerHTML='<button class="x" aria-label="Close">&times;</button><img alt=""><button class="p" aria-label="Previous photo">&lsaquo;</button><p></p><button class="n" aria-label="Next photo">&rsaquo;</button>';
   document.body.appendChild(d);
   var big=d.querySelector("img"),cap=d.querySelector("p"),list=[],i=0,x=null;
+  function tick(){if(navigator.vibrate)navigator.vibrate(8)}
   function show(k){i=(k+list.length)%list.length;big.src=list[i].currentSrc||list[i].src;big.alt=list[i].alt;cap.textContent=(i+1)+" / "+list.length}
+  function morph(thumb,back,done){
+    // the tapped photo grows out of its own place, and shrinks back into it
+    var go=function(){
+      var a=thumb.getBoundingClientRect(),b=big.getBoundingClientRect();
+      if(!big.animate||!b.width||a.bottom<0||a.top>innerHeight||matchMedia("(prefers-reduced-motion: reduce)").matches){if(done)done();return}
+      var s=Math.max(a.width/b.width,a.height/b.height);
+      var cx=Math.max(0,(b.width-a.width/s)/2),cy=Math.max(0,(b.height-a.height/s)/2);
+      var from={transform:"translate("+(a.left+a.width/2-b.left-b.width/2)+"px,"+(a.top+a.height/2-b.top-b.height/2)+"px) scale("+s+")",clipPath:"inset("+cy+"px "+cx+"px round 8px)"};
+      var to={transform:"none",clipPath:"inset(0px 0px round 8px)"};
+      var an=big.animate(back?[to,from]:[from,to],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)",fill:back?"forwards":"none"});
+      if(done)an.onfinish=function(){done();an.cancel()};
+    };
+    if(big.complete&&big.naturalWidth)go();else big.onload=function(){big.onload=null;go()};
+  }
+  function shut(){morph(list[i],true,function(){d.close()})}
   function open(img){
     list=imgs.filter(function(m){return m.offsetParent!==null&&!(m.complete&&!m.naturalWidth)});
-    var k=list.indexOf(img);if(k<0)return;show(k);d.showModal();document.documentElement.style.overflow="hidden";
+    var k=list.indexOf(img);if(k<0)return;show(k);d.showModal();morph(img,false);document.documentElement.style.overflow="hidden";
     history.pushState({lb:1},"");
   }
   imgs.forEach(function(m){
@@ -1078,11 +1133,11 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   addEventListener("popstate",function(){if(d.open)d.close()}); // phone back button closes the photo
   d.addEventListener("click",function(e){
     var c=e.target.className;
-    if(c==="p")show(i-1);else if(c==="n")show(i+1);else if(e.target!==big)d.close();
+    if(c==="p"){show(i-1);tick()}else if(c==="n"){show(i+1);tick()}else if(e.target!==big)shut();
   });
   d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
   d.addEventListener("touchstart",function(e){x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
-  d.addEventListener("touchend",function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))},{passive:true});
+  d.addEventListener("touchend",function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50){show(i+(dx<0?1:-1));tick()}},{passive:true});
 })();
 </script>
 <script>
@@ -1095,8 +1150,18 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   rows.forEach(function(r,i){r.style.setProperty("--v",(bars[i]/max).toFixed(3))});
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function count(el){
-    var n=+el.getAttribute("data-count"),s=null;if(still)return;
-    requestAnimationFrame(function step(ms){if(s===null)s=ms;var k=Math.min(1,(ms-s)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("en-US");if(k<1)requestAnimationFrame(step)});
+    var txt=(+el.getAttribute("data-count")).toLocaleString("en-US");if(still)return;
+    el.setAttribute("aria-label",txt);el.textContent="";
+    var strips=[];
+    txt.split("").forEach(function(ch){
+      var s=document.createElement("span");s.setAttribute("aria-hidden","true");
+      if(!/\d/.test(ch)){s.className="sep";s.textContent=ch;el.appendChild(s);return}
+      s.className="digit";var r=document.createElement("span");r.className="reel";
+      for(var k=0;k<=10+ +ch;k++){var x=document.createElement("span");x.textContent=k%10;r.appendChild(x)}
+      s.appendChild(r);el.appendChild(s);strips.push([r,10+ +ch]);
+    });
+    el.offsetHeight;
+    strips.forEach(function(p,i){p[0].style.transitionDelay=(i*90)+"ms";p[0].style.transform="translateY("+(-p[1]*1.2)+"em)"});
   }
   if(!window.IntersectionObserver){t.className+=" show";return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -1104,6 +1169,90 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
     if(e.target===t)t.classList.add("show");else[].forEach.call(e.target.querySelectorAll("b"),count);
   })},{threshold:.15});
   io.observe(t);var st=document.getElementById("stats");if(st)io.observe(st);
+})();
+</script>
+<script>
+(function(){
+  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+  var photos=[].slice.call(document.querySelectorAll('img[src^="factory-"],img[src^="assets/3-photos/"]'));
+
+  // 1 skeleton: shimmer until the photo arrives
+  photos.forEach(function(m){
+    if(m.complete&&m.naturalWidth)return;
+    m.classList.add("sk");
+    m.addEventListener("load",function(){m.classList.remove("sk");m.classList.add("sk-done")},{once:true});
+    m.addEventListener("error",function(){m.classList.remove("sk")},{once:true});
+  });
+
+  // 2 pill that glides between tabs, 6 a tick on each tap
+  var bar=document.getElementById("tabbar");
+  if(bar&&bar.children.length){
+    var pill=document.createElement("span");pill.id="pill";pill.setAttribute("aria-hidden","true");bar.appendChild(pill);
+    bar.classList.add("glide");
+    var move=function(){
+      var svg=bar.querySelector("button.on svg");if(!svg||!bar.offsetWidth)return;
+      var a=svg.getBoundingClientRect(),b=bar.getBoundingClientRect();
+      pill.style.transform="translate("+(a.left+a.width/2-22-b.left)+"px,"+(a.top+a.height/2-13-b.top-bar.clientTop)+"px)";
+    };
+    new MutationObserver(move).observe(bar,{subtree:true,attributes:true,attributeFilter:["class"]});
+    addEventListener("resize",move);addEventListener("load",move);move();
+    bar.addEventListener("click",function(e){if(e.target.closest("button"))buzz(8)});
+  }
+
+  // 5 photos lean with scroll speed, 8 photo cards stack and step back
+  var first=document.querySelector('img[src^="factory-"]'),stack=first&&first.closest("figure")&&first.closest("figure").parentNode;
+  var cards=stack?[].slice.call(stack.children):[];
+  if(stack&&!calm)stack.id="photo-stack";
+  var seen=new Set();
+  if(window.IntersectionObserver&&!calm&&innerWidth>=768){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else{seen.delete(e.target);e.target.style.transform=""}})});
+    photos.forEach(function(m){if(!m.closest("#lookbook"))io.observe(m)});
+  }
+  // phones: no work per scroll frame, the browser tells us when the next card arrives
+  if(stack&&window.IntersectionObserver&&!calm&&innerWidth<768){
+    var line=96+Math.round((cards[0].offsetHeight||300)*.55);
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      var prev=e.target.previousElementSibling;if(prev)prev.classList.toggle("back",e.isIntersecting||e.boundingClientRect.top<0);
+    })},{rootMargin:"0px 0px -"+Math.max(0,innerHeight-line)+"px 0px"});
+    cards.forEach(function(c){so.observe(c)});
+  }
+  var last=scrollY,lean=0,running=false;
+  function frame(){
+    var y=scrollY,v=y-last;last=y;
+    lean+=(Math.max(-3,Math.min(3,v*.08))-lean)*.18;
+    var still=Math.abs(lean)<.04&&!v;
+    var t=still?"":"skewY("+lean.toFixed(1)+"deg)";
+    seen.forEach(function(m){if(m._t!==t){m._t=t;m.style.transform=t}});
+    if(still){running=false;lean=0}else requestAnimationFrame(frame);
+  }
+  if(!calm&&innerWidth>=768)addEventListener("scroll",function(){if(!running){running=true;requestAnimationFrame(frame)}},{passive:true});
+
+  // 9 hold to delete the account (keyboard users keep the normal press)
+  var timer=0,held=null;
+  function target(e){return e.target.closest&&e.target.closest("#acc-delete-box .auth-submit")}
+  function stop(){clearTimeout(timer);if(held)held.classList.remove("holding");held=null}
+  document.addEventListener("pointerdown",function(e){
+    var b=target(e);if(!b||b.disabled)return;
+    stop();held=b;b.classList.add("holding");buzz(8);
+    timer=setTimeout(function(){stop();buzz([20,40,20]);b.form.requestSubmit()},1200);
+  });
+  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,stop)});
+  document.addEventListener("pointermove",function(e){if(held&&document.elementFromPoint(e.clientX,e.clientY)!==held)stop()});
+  document.addEventListener("click",function(e){if(target(e)&&e.detail>0)e.preventDefault()},true);
+  document.addEventListener("contextmenu",function(e){if(target(e))e.preventDefault()});
+
+  // 10 sign in / sign up buttons turn into a progress bar while waiting
+  [["auth-email-form","auth-email-error"],["auth-signup-form","auth-signup-error"]].forEach(function(p){
+    var f=document.getElementById(p[0]),err=document.getElementById(p[1]);if(!f||!err)return;
+    f.addEventListener("submit",function(){
+      var b=f.querySelector(".auth-submit"),n=0;if(!b||!window.firebase)return;
+      b.classList.add("loading");
+      setTimeout(function wait(){ // until an error shows, the form closes, or 10 s
+        if(++n>100||(!err.hidden&&err.textContent.trim())||!f.offsetParent)b.classList.remove("loading");else setTimeout(wait,100);
+      },300);
+    });
+  });
 })();
 </script>
 </body>
