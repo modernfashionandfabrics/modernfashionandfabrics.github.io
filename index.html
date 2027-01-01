@@ -177,6 +177,25 @@ img.zoomable{cursor:zoom-in}
 #lightbox p{position:absolute;left:76px;right:76px;bottom:calc(32px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px}
 @media (prefers-reduced-motion:reduce){#sequence-subheadline,#lightbox img{animation:none}}
 </style>
+<style id="charts">
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#stats>div{border:1px solid rgba(138,122,84,.35);border-radius:12px;padding:12px 6px;text-align:center}
+#stats b{display:block;font-size:clamp(24px,6vw,36px);font-weight:400;font-variant-numeric:tabular-nums}
+#stats small{display:block;font-size:11px;opacity:.7}
+#stats span{display:block;font-size:12px;opacity:.75;margin-top:2px}
+/* each machine row is a card with its bar along the bottom */
+#profile table#machines,#profile #machines tbody{display:block}
+#profile #machines tbody tr{display:grid;grid-template-columns:1fr auto;margin-bottom:8px;border-radius:12px!important;
+  background-color:rgba(255,255,255,.4)!important;
+  background-image:linear-gradient(#8c7a4e,#8c7a4e),linear-gradient(rgba(140,122,78,.18),rgba(140,122,78,.18))!important;
+  background-repeat:no-repeat!important;background-position:18px calc(100% - 8px),18px calc(100% - 8px)!important;
+  background-size:0 5px,calc(100% - 36px) 5px!important;transition:background-size .9s cubic-bezier(.2,.7,.2,1)!important}
+#profile #machines.show tbody tr{background-size:calc((100% - 36px) * var(--v)) 5px,calc(100% - 36px) 5px!important}
+#profile #machines tbody td{background:none!important;box-shadow:none!important;padding-bottom:18px!important}
+#profile #machines tbody tr:hover td{color:inherit}
+html.dark #profile #machines tbody tr{background-color:rgba(214,175,110,.07)!important;background-image:linear-gradient(#d6af6e,#d6af6e),linear-gradient(rgba(214,175,110,.16),rgba(214,175,110,.16))!important}
+@media (prefers-reduced-motion:reduce){#profile #machines tbody tr{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -528,8 +547,9 @@ img.zoomable{cursor:zoom-in}
 <div class="py-gutter-md"><dt class="font-label text-label-md uppercase text-on-surface-variant">Monthly capacity</dt><dd class="font-title text-title-md text-on-surface">70,000 basic T-shirts · 45,000 polo shirts · 75,000 other fancy items</dd></div>
 <div class="py-gutter-md"><dt class="font-label text-label-md uppercase text-on-surface-variant">Our mission</dt><dd class="font-title text-title-md text-on-surface">A full range of knit products with good quality, on-time delivery and a reasonable price</dd></div>
 </dl>
+<div id="stats"><div><b data-count="53">53</b><span>M/C</span></div><div><b data-count="2">2</b><span>Production lines</span></div><div><b data-count="5000">5,000</b><small>sq. ft.</small><span>Floor area</span></div></div>
 <h3 class="font-title text-title-md text-on-surface mt-gutter-md">List of Machinery</h3>
-<table class="w-full font-body text-body-md text-on-surface" style="border-collapse:collapse"><tbody><tr class="border-b border-outline-variant"><td class="py-2">Plain</td><td class="py-2 text-right">18 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Overlock</td><td class="py-2 text-right">11 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Flatlock</td><td class="py-2 text-right">9 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Back tape</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Button hole</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Button stitch</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Bar tack</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Rib cutter</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Eyelet / snap button</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Kansai special</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Elastic joint</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Feed-off-the-arm</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Cutting</td><td class="py-2 text-right">2 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Electric boiler</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Vacuum iron table</td><td class="py-2 text-right">2 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Generator (33 KVA)</td><td class="py-2 text-right">1 M/C</td></tr><tr><td class="py-2"><strong>Total</strong></td><td class="py-2 text-right"><strong>53</strong></td></tr></tbody></table>
+<table id="machines" class="w-full font-body text-body-md text-on-surface" style="border-collapse:collapse"><tbody><tr class="border-b border-outline-variant"><td class="py-2">Plain</td><td class="py-2 text-right">18 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Overlock</td><td class="py-2 text-right">11 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Flatlock</td><td class="py-2 text-right">9 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Back tape</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Button hole</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Button stitch</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Bar tack</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Rib cutter</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Eyelet / snap button</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Kansai special</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Elastic joint</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Feed-off-the-arm</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Cutting</td><td class="py-2 text-right">2 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Electric boiler</td><td class="py-2 text-right">1 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Vacuum iron table</td><td class="py-2 text-right">2 M/C</td></tr><tr class="border-b border-outline-variant"><td class="py-2">Generator (33 KVA)</td><td class="py-2 text-right">1 M/C</td></tr><tr><td class="py-2"><strong>Total</strong></td><td class="py-2 text-right"><strong>53</strong></td></tr></tbody></table>
 <h3 class="font-title text-title-md text-on-surface mt-gutter-md">A Letter to Our Buyers</h3>
 <p class="font-body text-body-md text-on-surface-variant">Dear Sir, we are pleased to introduce Modern Fashion &amp; Fabrics, a knitwear manufacturer and exporter. We know that lasting success depends on efficient, committed and high-quality work, so we have built a team of skilled and experienced knit industry professionals. We warmly invite you to visit our facility and see our products and services, and we look forward to a long and mutually beneficial relationship.<br>Sincerely, Mejanur Rahaman, Director</p>
 
@@ -1036,6 +1056,27 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
   d.addEventListener("touchstart",function(e){x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
   d.addEventListener("touchend",function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))},{passive:true});
+})();
+</script>
+<script>
+// machine bar chart and counting numbers, started when they scroll into view
+(function(){
+  var t=document.getElementById("machines");if(!t)return;
+  var rows=[].slice.call(t.rows),vals=rows.map(function(r){return parseInt(r.cells[r.cells.length-1].textContent,10)||0});
+  var bars=rows.map(function(r,i){return /total/i.test(r.cells[0].textContent)||i===rows.length-1?0:vals[i]});
+  var max=Math.max.apply(null,bars);
+  rows.forEach(function(r,i){r.style.setProperty("--v",(bars[i]/max).toFixed(3))});
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function count(el){
+    var n=+el.getAttribute("data-count"),s=null;if(still)return;
+    requestAnimationFrame(function step(ms){if(s===null)s=ms;var k=Math.min(1,(ms-s)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("en-US");if(k<1)requestAnimationFrame(step)});
+  }
+  if(!window.IntersectionObserver){t.className+=" show";return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    if(e.target===t)t.classList.add("show");else[].forEach.call(e.target.querySelectorAll("b"),count);
+  })},{threshold:.15});
+  io.observe(t);var st=document.getElementById("stats");if(st)io.observe(st);
 })();
 </script>
 </body>
