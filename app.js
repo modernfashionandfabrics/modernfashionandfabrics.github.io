@@ -4,7 +4,9 @@
   const FRAME_EXT = ".webp";
   // Phones load every second frame: half the data and memory
   const LITE = window.matchMedia("(max-width: 700px)").matches || !!(navigator.connection && navigator.connection.saveData);
-  const INITIAL_UNLOCK_COUNT = LITE ? 45 : 90;
+  // In the installed app, open quickly and keep loading behind the screen
+  const APP = document.documentElement.classList.contains("app");
+  const INITIAL_UNLOCK_COUNT = APP ? 12 : LITE ? 45 : 90;
   const PRELOAD_CONCURRENCY = 8;
 
   const canvas = document.getElementById("frame-canvas");
