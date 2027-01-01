@@ -961,5 +961,33 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+<script>
+(function(){
+  var M=window.Motion;
+  if(!M||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var bar=document.createElement("div");
+  bar.style.cssText="position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:#60563b;transform-origin:0 50%;transform:scaleX(0);z-index:9600;pointer-events:none";
+  document.body.appendChild(bar);
+  M.scroll(M.animate(bar,{scaleX:[0,1]},{ease:"linear"}));
+
+  var spring={type:"spring",stiffness:420,damping:18};
+  M.press("button, .auth-google, a[href^='tel:'], a[href^='mailto:']",function(el){
+    M.animate(el,{scale:.93},spring);
+    return function(){M.animate(el,{scale:1},spring);};
+  });
+  M.hover("#craft article, #lookbook img, #care details",function(el){
+    M.animate(el,{y:-6},spring);
+    return function(){M.animate(el,{y:0},spring);};
+  });
+  M.inView("footer",function(f){
+    M.animate(f.querySelectorAll("a, span"),{opacity:[0,1],y:[24,0]},{delay:M.stagger(.07),type:"spring",stiffness:200,damping:22});
+  },{amount:.2});
+  var open=document.getElementById("auth-open"),box=document.querySelector(".auth-modal");
+  if(open&&box)open.addEventListener("click",function(){
+    M.animate(box,{opacity:[0,1],scale:[.86,1],y:[40,0]},{type:"spring",stiffness:300,damping:24});
+  });
+})();
+</script>
 </body>
 </html>
