@@ -232,11 +232,12 @@ addEventListener("DOMContentLoaded",function(){
 #stats b .reel span,#stats b .sep{display:inline-block;height:1.2em;margin:0;font-size:1em;opacity:1;vertical-align:top}
 #stats b .reel span{display:block!important}
 #stats b span{font-family:inherit!important}
-/* 1 skeleton handoff */
-img.sk{background:#8c7a4e2e;animation:sk 1.1s ease-in-out infinite alternate;color:transparent}
-@keyframes sk{from{opacity:.55}to{opacity:1}}
+/* 1 skeleton handoff (shimmer effect) */
+img.sk{background:linear-gradient(110deg,#dfd7cb 30%,#f5f1ea 50%,#dfd7cb 70%);background-size:250% 100%;animation:sk-shimmer 1.4s ease-in-out infinite;color:transparent}
+html.dark img.sk{background:linear-gradient(110deg,#262118 30%,#3b3325 50%,#262118 70%);background-size:250% 100%}
+@keyframes sk-shimmer{from{background-position:100% 0}to{background-position:0% 0}}
 img.sk-done{animation:skin .45s ease}
-@keyframes skin{from{opacity:.2}}
+@keyframes skin{from{opacity:.2}to{opacity:1}}
 /* 2 tap pill glide */
 #tabbar svg{position:relative;z-index:1}
 #tabbar.glide button.on svg{background:none}
