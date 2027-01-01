@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modern Fashion &amp; Fabrics 3D hero</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F4F1EA;color:#2D2618;font-family:Georgia,'Times New Roman',serif}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txt{position:absolute;left:0;right:0;top:12%;text-align:center;padding:0 16px;pointer-events:none}
+h1{font-weight:400;font-size:clamp(30px,6vw,64px);line-height:1.15}
+p{margin-top:12px;font:16px/1.5 system-ui,sans-serif;color:#5B513A}
+</style></head><body>
+<section class="hero">
+  <canvas id="c"></canvas>
+  <div class="txt"><h1>Modern Fashion &amp; Fabrics</h1><p>T-shirt and pant manufacturing in Safipur</p></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(!window.THREE)return; // text still shows if the library fails
+  var cv=document.getElementById("c"),r;
+  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+  var small=innerWidth<=700,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);
+  cam.position.set(0,0,9);
+
+  // woven texture drawn in code, so no picture download
+  var t=document.createElement("canvas");t.width=t.height=256;
+  var g=t.getContext("2d");g.fillStyle="#6b6046";g.fillRect(0,0,256,256);
+  for(var i=0;i<256;i+=4){g.fillStyle="rgba(244,241,234,.10)";g.fillRect(i,0,2,256);g.fillStyle="rgba(45,38,24,.18)";g.fillRect(0,i,256,2)}
+  var tex=new THREE.CanvasTexture(t);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(5,3);
+
+  var geo=new THREE.PlaneGeometry(10,4.4,small?60:110,small?28:48);
+  var base=geo.attributes.position.array.slice();
+  var cloth=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,roughness:.75,side:THREE.DoubleSide}));
+  cloth.rotation.set(-.35,0,-.12);scene.add(cloth);
+  scene.add(new THREE.HemisphereLight(0xfffaf0,0x4a4030,.75));
+  var sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(-3,3,4);scene.add(sun);
+
+  function size(){
+    var w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    var s=Math.max(.62,Math.min(1.15,w/h*.8));cloth.scale.set(s,s,s);cloth.position.y=w>h?-1.95:-1.1;
+  }
+  var mx=0;addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5},{passive:true});
+  function draw(ms){
+    var time=ms*.001,p=geo.attributes.position;
+    for(var i=0;i<p.count;i++){
+      var x=base[i*3],y=base[i*3+1];
+      p.array[i*3+2]=Math.sin(x*1.1-time*1.4)*.38+Math.sin(x*2.3+y*1.7-time*2)*.12+Math.cos(y*1.5+time*.9)*.18;
+    }
+    p.needsUpdate=true;geo.computeVertexNormals();
+    cloth.rotation.y+=(mx*.35-cloth.rotation.y)*.05;
+    r.render(scene,cam);
+  }
+  var on=true,id=0;
+  function loop(ms){draw(ms);id=requestAnimationFrame(loop)}
+  function run(){cancelAnimationFrame(id);if(on&&!document.hidden&&!still)id=requestAnimationFrame(loop)}
+  addEventListener("resize",function(){size();draw(performance.now())});
+  document.addEventListener("visibilitychange",run);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[0].isIntersecting;run()}).observe(cv);
+  size();draw(0);run();
+})();
+</script>
+</body></html>
