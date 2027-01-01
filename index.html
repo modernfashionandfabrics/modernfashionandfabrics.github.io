@@ -78,12 +78,6 @@ html.dark #splash i{background:#e6cf9c4d!important}
   .search-bar{animation:none!important}
   #profile dl>div,#profile tbody tr,main article{box-shadow:none;transition:none}}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F4F1EA">
-<link rel="icon" href="app-icon-192.png">
-<link rel="apple-touch-icon" href="app-icon-apple.png">
-<meta name="apple-mobile-web-app-title" content="Modern Fashion">
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </head>
 <body>
 <style>
@@ -814,9 +808,43 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
     </div>
 
     <div id="auth-signed-in" hidden>
-      <h2 class="auth-title">Welcome</h2>
+      <h2 class="auth-title">Account</h2>
       <p id="auth-user-line" class="auth-hint"></p>
+
+      <div id="auth-account-provider-note" class="auth-note" hidden></div>
+
+      <form id="auth-profile-form">
+        <label class="auth-label">Name<input id="auth-profile-name" type="text" autocomplete="name"></label>
+        <label class="auth-label">Phone<input id="auth-profile-phone" type="tel" placeholder="+8801XXXXXXXXX"></label>
+        <p id="auth-profile-msg" class="auth-success" hidden></p>
+        <p id="auth-profile-error" class="auth-error" hidden></p>
+        <button type="submit" class="auth-submit">Save changes</button>
+      </form>
+
+      <div class="auth-divider"><span>password</span></div>
+
+      <form id="auth-password-form">
+        <label class="auth-label">Current password<input id="auth-current-password" type="password" autocomplete="current-password"></label>
+        <label class="auth-label">New password<input id="auth-new-password" type="password" autocomplete="new-password" minlength="6"></label>
+        <p id="auth-password-msg" class="auth-success" hidden></p>
+        <p id="auth-password-error" class="auth-error" hidden></p>
+        <button type="submit" class="auth-submit">Change password</button>
+      </form>
+      <p class="auth-switch"><button type="button" id="auth-forgot-password" class="auth-link">Forgot password? Send reset email</button></p>
+
       <button id="auth-signout" type="button" class="auth-submit auth-submit-muted">Sign out</button>
+
+      <div class="auth-divider"><span>danger zone</span></div>
+      <button id="auth-delete-open" type="button" class="auth-delete-btn">Delete my account</button>
+      <div id="auth-delete-confirm" hidden>
+        <p class="auth-hint">This permanently deletes your account. This cannot be undone.</p>
+        <label class="auth-label">Confirm password<input id="auth-delete-password" type="password" autocomplete="current-password"></label>
+        <p id="auth-delete-error" class="auth-error" hidden></p>
+        <div class="auth-delete-row">
+          <button id="auth-delete-cancel" type="button" class="auth-submit auth-submit-muted">Cancel</button>
+          <button id="auth-delete-confirm-btn" type="button" class="auth-delete-btn">Yes, delete account</button>
+        </div>
+      </div>
     </div>
 
     <div id="auth-recaptcha-container"></div>

@@ -824,3 +824,12 @@ html.dark .auth-modal{background:#1d1912;color:#f1ebdd}
 .auth-google:hover{background:rgba(96,86,59,.08)}
 #auth-code-row{margin-top:4px}
 #auth-recaptcha-container{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== Account management extras ===== */
+.auth-note{font:400 12px Inter,sans-serif;opacity:.65;margin:-8px 0 14px}
+.auth-success{color:#3f6b3a;font:500 13px Inter,sans-serif;margin:10px 0 0}
+.auth-delete-btn{display:block;width:100%;margin-top:12px;padding:10px;border:1px solid #b3453a;border-radius:999px;background:transparent;color:#b3453a;font:600 13px Inter,sans-serif;cursor:pointer}
+.auth-delete-btn:hover{background:#b3453a;color:#fff}
+.auth-delete-row{display:flex;gap:10px;margin-top:14px}
+.auth-delete-row .auth-submit,.auth-delete-row .auth-delete-btn{margin-top:0;flex:1}
+#auth-delete-confirm{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(96,86,59,.3)}
