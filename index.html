@@ -312,6 +312,17 @@ html .pb i:nth-child(3){-webkit-backdrop-filter:blur(6px)!important;backdrop-fil
 #palette li[aria-selected="true"]{background:#60563b;color:#fff}
 html.dark #palette{background:#1d1912;color:#f3e2bb}
 </style>
+<style id="floating">
+/* floating pill navigation */
+html.app #tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:7px 6px;border:1px solid #60563b26;border-radius:32px;max-width:520px;margin:0 auto;box-shadow:0 10px 30px #2d261833!important}
+html.app.dark #tabbar{border-color:#d6c9aa33;box-shadow:0 10px 30px #000a!important}
+html.app a[href^="https://wa.me"]{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+html.app footer{padding-bottom:96px!important}
+@media (min-width:1024px){
+  .top-nav{background:#fbf8f1e6;border:1px solid #60563b26;border-radius:999px;padding:10px 24px;box-shadow:0 8px 24px #2d26181f}
+  html.dark .top-nav{background:#1d1912e6;border-color:#d6c9aa33;box-shadow:0 8px 24px #0008}
+}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1271,7 +1282,7 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
     var move=function(){
       var svg=bar.querySelector("button.on svg");if(!svg||!bar.offsetWidth)return;
       var a=svg.getBoundingClientRect(),b=bar.getBoundingClientRect();
-      pill.style.transform="translate("+(a.left+a.width/2-22-b.left)+"px,"+(a.top+a.height/2-13-b.top-bar.clientTop)+"px)";
+      pill.style.transform="translate("+(a.left+a.width/2-22-b.left-bar.clientLeft)+"px,"+(a.top+a.height/2-13-b.top-bar.clientTop)+"px)";
     };
     new MutationObserver(move).observe(bar,{subtree:true,attributes:true,attributeFilter:["class"]});
     addEventListener("resize",move);addEventListener("load",move);move();
@@ -1423,7 +1434,7 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   if(!sec)return;
   function place(){
     top.style.top=(bar?Math.max(0,bar.getBoundingClientRect().bottom):0)+"px";
-    bot.style.bottom=(tabs?tabs.offsetHeight:0)+"px";
+    bot.style.bottom="0px";
   }
   function check(){
     wait=false;var s=sec.getBoundingClientRect().top<80;
