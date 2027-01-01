@@ -301,6 +301,17 @@ html .pb i:nth-child(3){-webkit-backdrop-filter:blur(6px)!important;backdrop-fil
 #pb-top{--d:top}#pb-bot{--d:bottom;bottom:0}
 @media (max-width:767px){.pb{height:32px}.pb i:nth-child(1),.pb i:nth-child(3){display:none}html .pb i:nth-child(2){--a:10%;--b:100%}}
 </style>
+<style id="premium">
+#tip{position:fixed;z-index:9900;background:#221c10;color:#f4f1ea;font:500 12px/1 Inter,system-ui,sans-serif;padding:7px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
+#palette{border:0;padding:0;width:min(520px,calc(100% - 32px));margin:12vh auto auto;border-radius:16px;background:#fdfaf5;color:#2d2618;box-shadow:0 24px 80px #0006;overflow:hidden;font:15px/1.4 Inter,system-ui,sans-serif}
+#palette::backdrop{background:#17140f99}
+#palette input{width:100%;border:0;border-bottom:1px solid #60563b33;background:none;color:inherit;font:inherit;padding:16px 18px;outline:0}
+#palette ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#palette li{padding:11px 12px;border-radius:10px;cursor:pointer}
+#palette li[aria-selected="true"]{background:#60563b;color:#fff}
+html.dark #palette{background:#1d1912;color:#f3e2bb}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1421,6 +1432,82 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   addEventListener("scroll",function(){if(!wait){wait=true;requestAnimationFrame(check)}},{passive:true});
   addEventListener("resize",function(){place();check()});
   place();check();
+})();
+</script>
+<script>
+(function(){
+  var names={services:"craft",products:"lookbook",process:"care",profile:"profile",contact:"footer"};
+  function find(n){return n==="footer"?document.querySelector("footer"):document.getElementById(n)}
+  function jump(n){
+    var el=n==="home"?null:find(names[n]);
+    var go=function(){scrollTo({top:el?el.getBoundingClientRect().top+scrollY-56:0,behavior:"instant"})};
+    go();[80,250,600].forEach(function(ms){setTimeout(go,ms)}); // sections settle to their real height
+  }
+
+  // 27 every section has its own link, e.g. ...github.io/#profile
+  var ids={craft:"services",lookbook:"products",care:"process"};
+  var first=location.hash.slice(1),want=ids[first]||first,ready=!names[want];
+  if(names[want])addEventListener("load",function(){setTimeout(function(){jump(want);setTimeout(function(){ready=true},900)},300)});
+  var wait=false;
+  addEventListener("scroll",function(){
+    if(wait||!ready)return;wait=true;
+    setTimeout(function(){
+      wait=false;var now="";
+      Object.keys(names).forEach(function(n){var el=find(names[n]);if(el&&el.getBoundingClientRect().top<innerHeight*.4)now=n});
+      var url=location.pathname+location.search+(now?"#"+now:"");
+      if(url!==location.pathname+location.search+location.hash)history.replaceState(history.state,"",url);
+    },250);
+  },{passive:true});
+  addEventListener("hashchange",function(){var n=location.hash.slice(1);if(names[n])jump(n)});
+
+  if(!matchMedia("(hover: hover)").matches)return; // the rest is for mouse and keyboard
+
+  // 28 tooltips
+  var tips=[[".theme-toggle","Dark / light mode"],["#auth-open","Sign in"],["#menu-toggle","Menu"],[".search-submit","Search"],["#replay-btn","Play the shirt animation again"],
+    ['a[href*="wa.me"]',"Chat on WhatsApp"],["#lightbox .x","Close (Esc)"],["#lightbox .p","Previous photo"],["#lightbox .n","Next photo"]];
+  var tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");
+  function hide(){tip.classList.remove("show")}
+  function show(e){
+    var t=e.target.closest&&e.target.closest("button,a");if(!t)return hide();
+    var m=tips.filter(function(x){return t.matches(x[0])})[0];if(!m)return hide();
+    (t.closest("dialog")||document.body).appendChild(tip);tip.textContent=m[1];
+    var r=t.getBoundingClientRect(),w=tip.offsetWidth,below=r.top<60;
+    tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
+    tip.style.top=(below?r.bottom+8:r.top-34)+"px";tip.classList.add("show");
+  }
+  document.addEventListener("mouseover",show);document.addEventListener("focusin",show);
+  document.addEventListener("focusout",hide);document.addEventListener("pointerdown",hide);
+  addEventListener("scroll",hide,{passive:true});
+
+  // 21 Ctrl+K (Cmd+K on Mac) command palette
+  function click(s){var el=document.querySelector(s);if(el)el.click()}
+  var cmds=[["Home",function(){jump("home")}],["Services",function(){jump("services")}],["Products",function(){jump("products")}],["Process",function(){jump("process")}],
+    ["Company profile and factory photos",function(){jump("profile")}],["Contact",function(){jump("contact")}],
+    ["Chat on WhatsApp",function(){click('a[href*="wa.me"]')}],["Email us",function(){location.href="mailto:m.rahaman123@gmail.com"}],
+    ["Open Google Map",function(){window.open("https://maps.app.goo.gl/4tdZH4YhmVzfMiJy7","_blank","noopener")}],
+    ["Dark / light mode",function(){click(".theme-toggle")}],["Sign in / Account",function(){click("#auth-open")}]];
+  var d=document.createElement("dialog");if(!d.showModal)return;
+  d.id="palette";d.setAttribute("aria-label","Quick commands");
+  d.innerHTML='<input type="text" placeholder="Type a command..." aria-label="Command" autocomplete="off"><ul role="listbox"></ul>';
+  document.body.appendChild(d);
+  var input=d.querySelector("input"),ul=d.querySelector("ul"),list=[],sel=0;
+  function draw(){
+    var q=input.value.trim().toLowerCase();
+    list=cmds.filter(function(c){return c[0].toLowerCase().indexOf(q)>=0});sel=Math.max(0,Math.min(sel,list.length-1));
+    ul.textContent="";
+    list.forEach(function(c,i){var li=document.createElement("li");li.setAttribute("role","option");li.setAttribute("aria-selected",i===sel);li.textContent=c[0];
+      li.onclick=function(){run(i)};li.onmousemove=function(){if(sel!==i){sel=i;draw()}};ul.appendChild(li)});
+  }
+  function run(i){var c=list[i];d.close();if(c)setTimeout(c[1],30)}
+  input.addEventListener("input",function(){sel=0;draw()});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(list.length){sel=(sel+(e.key==="ArrowDown"?1:-1)+list.length)%list.length;draw()}}
+    else if(e.key==="Enter"){e.preventDefault();run(sel)}
+  });
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+  document.addEventListener("keydown",function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(d.open)d.close();else{input.value="";sel=0;draw();d.showModal();input.focus()}}
+  });
 })();
 </script>
 </body>

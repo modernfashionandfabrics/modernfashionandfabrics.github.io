@@ -81,8 +81,8 @@
   function friendly(err) {
     var map = {
       "auth/invalid-email": "That email address doesn't look right.",
-      "auth/user-not-found": "No account with that email. Try creating one.",
-      "auth/wrong-password": "Incorrect password.",
+      "auth/user-not-found": "Incorrect email or password.",
+      "auth/wrong-password": "Incorrect email or password.",
       "auth/invalid-credential": "Incorrect email or password.",
       "auth/email-already-in-use": "An account already exists with this email.",
       "auth/weak-password": "Password should be at least 6 characters.",
