@@ -146,8 +146,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   #tabbar button.on svg{animation:none}
 }
 </style>
+<style id="scroll-motion">
+/* motion tied to the scroll position; browsers without support just show everything */
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:none}}
+  html:root #craft h2,html:root #craft .border.border-outline-variant,html:root #lookbook h2,html:root #lookbook .border,html:root #care h2,html:root #care .divide-y>*,html:root #profile h2,html:root footer h2{
+    animation:rise linear both!important;animation-timeline:view()!important;animation-range:entry 0% entry 70%!important}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  #progress{position:fixed;left:0;top:0;width:100%;height:3px;background:#5B513A;transform-origin:0 50%;z-index:9999;pointer-events:none;animation:grow linear both;animation-timeline:scroll(root)}
+}}
+@supports not (animation-timeline:view()){#progress{display:none}}
+@media (prefers-reduced-motion:reduce){#progress{display:none}}
+</style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <style>
 #splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#f8f5ee;cursor:pointer;animation:sp-out .5s cubic-bezier(.4,0,.2,1) 2.5s forwards}
 #splash .box{display:grid;animation:sp-push 3s cubic-bezier(.2,.6,.2,1) both}
