@@ -1,5 +1,5 @@
 // Makes the site installable and lets it open without internet after one visit
-const CACHE = "mff-v4";
+const CACHE = "mff-v5";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()

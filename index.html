@@ -102,6 +102,14 @@ html.app footer.bg-secondary{padding-bottom:170px!important}
 html.app a[href^="https://wa.me"]{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 html.app .sequence-search{margin-bottom:64px}
 html.app #craft,html.app #lookbook,html.app #care,html.app #profile{scroll-margin-top:56px}
+/* smooth: no live blur, no heavy shadows, and sections off screen are not drawn */
+html.app{scroll-behavior:auto!important}
+html.app *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.app #craft *,html.app #lookbook *,html.app #care *,html.app #profile *,html.app footer *{box-shadow:none!important;text-shadow:none!important;filter:none!important;transition:none!important;animation:none!important}
+html.app a[href^="https://wa.me"].wa-show{animation:none!important;box-shadow:none!important;backdrop-filter:none!important}
+html.app #tabbar,html.app .topbar{transform:translateZ(0);box-shadow:none!important;transition:none!important}
+html.app #craft::before,html.app #lookbook::before,html.app #care::before,html.app #profile::before{display:none}
+html.app #lookbook,html.app #care,html.app #profile{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F1EA">
@@ -494,7 +502,7 @@ html.app #craft,html.app #lookbook,html.app #care,html.app #profile{scroll-margi
       </footer>
   </div>
 
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=12" defer></script>
 <a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#60563B;color:#FBF7F0;border:1px solid rgba(251,247,240,.55);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(45,38,24,.25);text-decoration:none">WhatsApp</a>
 <script>
 (function(){
@@ -866,7 +874,11 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
     b.onclick=function(){
       if(t[1]==="account"){var o=document.getElementById("auth-open");if(o)o.click();return}
       var el=t[1]&&target(t[1]);
-      scrollTo({top:el?el.getBoundingClientRect().top+scrollY-56:0,behavior:"smooth"});
+      var go=function(){scrollTo({top:el?el.getBoundingClientRect().top+scrollY-56:0,behavior:"instant"})};
+      go();requestAnimationFrame(function(){go();requestAnimationFrame(go)});
+      [80,200,400].forEach(function(ms){setTimeout(go,ms)}); // sections settle to their real height
+      var view=el||document.getElementById("scroll-track");
+      if(view.animate)view.animate([{opacity:.25},{opacity:1}],{duration:220,easing:"ease-out"});
     };
     bar.appendChild(b);
   });

@@ -453,10 +453,15 @@
 
     // Do nothing while the page is still, so the phone can rest
     if (needsRender || smoothProgress !== renderedProgress || window.scrollY !== renderedScroll) {
-      drawBestAvailable(frameIndex);
-      updateHUD(smoothProgress, frameIndex);
-      updateBeats(smoothProgress);
-      updateChromeVisibility();
+      // In the app, skip the animation work once it has scrolled out of sight
+      const away = APP && !needsRender && window.scrollY > scrollTrack.offsetHeight + 200 && renderedScroll > scrollTrack.offsetHeight + 200;
+      if (APP) canvas.style.visibility = away ? "hidden" : "";
+      if (!away) {
+        drawBestAvailable(frameIndex);
+        updateHUD(smoothProgress, frameIndex);
+        updateBeats(smoothProgress);
+        updateChromeVisibility();
+      }
       needsRender = false;
       renderedProgress = smoothProgress;
       renderedScroll = window.scrollY;
