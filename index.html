@@ -1566,5 +1566,29 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   },true);
 })();
 </script>
+<script>
+// magnetic buttons: they lean toward the mouse when it comes close
+(function(){
+  if(!matchMedia("(hover: hover) and (pointer: fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var sel='a[href*="wa.me"],.search-submit,#replay-btn,#auth-open,.auth-submit:not(#acc-delete-box .auth-submit),.auth-google,.theme-toggle';
+  var reach=70,held=[],e0=null,queued=false;
+  function pull(){
+    queued=false;var now=[];
+    if(e0)[].forEach.call(document.querySelectorAll(sel),function(b){
+      var r=b.getBoundingClientRect();if(!r.width)return;
+      var old=b._m||[0,0],cx=r.left+r.width/2-old[0],cy=r.top+r.height/2-old[1]; // centre without the pull
+      var dx=e0.clientX-cx,dy=e0.clientY-cy;
+      if(Math.abs(dx)>r.width/2+reach||Math.abs(dy)>r.height/2+reach)return;
+      b._m=[Math.max(-12,Math.min(12,dx*.25)),Math.max(-10,Math.min(10,dy*.3))];
+      b.style.translate=b._m[0].toFixed(1)+"px "+b._m[1].toFixed(1)+"px";now.push(b);
+    });
+    held.forEach(function(b){if(now.indexOf(b)<0){b._m=null;b.style.translate=""}});held=now;
+  }
+  function aim(e){e0=e;if(!queued){queued=true;requestAnimationFrame(pull)}}
+  document.addEventListener("mousemove",aim,{passive:true});
+  document.documentElement.addEventListener("mouseleave",function(){aim(null)});
+  addEventListener("scroll",function(){if(held.length)aim(null)},{passive:true});
+})();
+</script>
 </body>
 </html>
