@@ -111,6 +111,14 @@ html.app #tabbar,html.app .topbar{transform:translateZ(0);box-shadow:none!import
 html.app #craft::before,html.app #lookbook::before,html.app #care::before,html.app #profile::before{display:none}
 html.app #lookbook,html.app #care,html.app #profile{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 </style>
+<script>if(innerWidth<=700)document.documentElement.classList.add("lite")</script>
+<style id="lite">
+/* phone browsers: same light treatment as the app */
+html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite #craft *,html.lite #lookbook *,html.lite #care *,html.lite #profile *,html.lite footer *{box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important;transition:none!important}
+html.lite a[href^="https://wa.me"].wa-show{animation:none!important;box-shadow:none!important}
+html.lite .topbar{box-shadow:none!important}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="app-icon-192.png">
@@ -502,7 +510,7 @@ html.app #lookbook,html.app #care,html.app #profile{content-visibility:auto;cont
       </footer>
   </div>
 
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
 <a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#60563B;color:#FBF7F0;border:1px solid rgba(251,247,240,.55);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(45,38,24,.25);text-decoration:none">WhatsApp</a>
 <script>
 (function(){
@@ -894,9 +902,29 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   mark();
 })();
 </script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script defer src="auth.js"></script>
+<script>
+// Sign-in code is fetched after the page is on screen (at once if needed)
+(function(){
+  var started=false,ready=false;
+  function start(){
+    if(started)return;started=true;
+    ["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js","auth.js"].forEach(function(src){
+      var s=document.createElement("script");s.src=src;s.async=false;
+      if(src==="auth.js")s.onload=function(){ready=true};
+      document.body.appendChild(s);
+    });
+  }
+  var btn=document.getElementById("auth-open");
+  if(btn)btn.addEventListener("click",function(){
+    if(ready)return;start();
+    var t=setInterval(function(){if(ready){clearInterval(t);btn.click()}},150);
+    setTimeout(function(){clearInterval(t)},8000);
+  });
+  var lang="en";try{lang=localStorage.getItem("mff-lang")||"en"}catch(e){}
+  if(lang!=="en")start();
+  else addEventListener("load",function(){setTimeout(start,1800)});
+})();
+</script>
 
 </body>
 </html>
