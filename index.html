@@ -262,6 +262,16 @@ html.dark #pill{background:#e6cf9c26}
 @keyframes prog{from{background-position:-70% 0}to{background-position:170% 0}}
 @media (prefers-reduced-motion:reduce){img.sk,img.sk-done{animation:none}#pill{transition:none}#stats b .reel{transition:none}}
 </style>
+<style id="spot">
+/* spotlight: a soft light that crosses the main buttons and follows the finger or mouse */
+.spot{position:absolute!important;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;margin:0!important;padding:0!important;opacity:1!important}
+.spot::before,.spot::after{content:"";position:absolute;pointer-events:none}
+.spot::before{top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,#fff6 50%,transparent);transform:translateX(-120%);animation:sweep 4s ease-in-out infinite}
+.spot::after{left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;background:radial-gradient(closest-side,#fff7,transparent);opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity .25s}
+.lit>.spot::after{opacity:1}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(330%)}}
+@media (prefers-reduced-motion:reduce){.spot::before{animation:none}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1253,6 +1263,30 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
       },300);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var sel='a[href*="wa.me"],.search-submit,#replay-btn,#auth-open,.auth-submit,.auth-google';
+  function dress(b){
+    if(b.querySelector(":scope>.spot")||b.matches("#acc-delete-box .auth-submit"))return;
+    if(getComputedStyle(b).position==="static")b.style.position="relative";
+    var s=document.createElement("span");s.className="spot";s.setAttribute("aria-hidden","true");b.appendChild(s);
+  }
+  function all(){[].forEach.call(document.querySelectorAll(sel),dress)}
+  all();addEventListener("load",all);
+  var on=null;
+  function off(){if(on)on.classList.remove("lit");on=null}
+  function aim(e){
+    var b=e.target.closest&&e.target.closest(sel);
+    if(b!==on)off();
+    if(!b)return;
+    dress(b);on=b;b.classList.add("lit");
+    var r=b.getBoundingClientRect();b.style.setProperty("--x",(e.clientX-r.left)+"px");b.style.setProperty("--y",(e.clientY-r.top)+"px");
+  }
+  document.addEventListener("pointerdown",aim);
+  document.addEventListener("pointermove",aim,{passive:true});
+  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(e){if(e.pointerType!=="mouse")setTimeout(off,250)})});
 })();
 </script>
 </body>
