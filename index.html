@@ -331,6 +331,63 @@ html.app footer{padding-bottom:96px!important}
 #wipe::before{top:-9vh}#wipe::after{bottom:-9vh}
 html.dark #wipe{background:#2a2215}
 </style>
+<style id="calm-ten">
+/* 6 one duration: single shared timing token across UI transitions */
+:root{--t:.22s;--t-fast:.15s;--ease:cubic-bezier(.22,.61,.36,1)}
+.nav-link,.nav-link::after,.mobile-nav-link,.icon-pill,.menu-toggle,.search-bar,.search-clear,.search-submit,.search-result-btn,.auth-submit,.replay-btn,#care details,#care details summary>span:last-child,#craft article,#craft dl>div,#profile dl>div,main article,footer a{transition-duration:var(--t)!important;transition-timing-function:var(--ease)!important}
+
+/* 1 fast menus */
+#mobile-nav:not([hidden]){animation:menu-in var(--t-fast) var(--ease) both!important;transform-origin:calc(100% - 24px) 0}
+.search-results:not([hidden]){animation:menu-in var(--t-fast) var(--ease) both;transform-origin:50% 0}
+#care details summary>span:last-child{transition:transform var(--t-fast) var(--ease)!important}
+#care details[open]>div{animation:short-down var(--t-fast) var(--ease) both!important}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+
+/* 2 short slides */
+@keyframes rise{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes row-in{from{opacity:0;translate:-12px 0}to{opacity:1;translate:0 0}}
+@keyframes care-open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes short-down{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* 3 crossfades */
+[role="tabpanel"]:not([hidden]),.auth-overlay:not([hidden]) .auth-modal{animation:xfade var(--t) var(--ease) both!important}
+#lightbox[open] img{animation:xfade var(--t) var(--ease) both}
+@keyframes xfade{from{opacity:0}to{opacity:1}}
+
+/* 4 tiny hover zoom */
+#craft article img,#lookbook img,#profile figure img{transition:transform var(--t) var(--ease)!important}
+#craft article:hover img,#lookbook img:hover,#profile figure:hover img{transform:scale(1.02)!important}
+
+/* 5 calm parallax (applied gently via --py by companion script) */
+[data-calm-parallax]{transform:translate3d(0,var(--py,0px),0);will-change:transform}
+#lookbook img[data-calm-parallax]:hover,#profile figure:hover img[data-calm-parallax]{transform:translate3d(0,var(--py,0px),0) scale(1.02)!important}
+
+/* 7 calm errors */
+.auth-error:not([hidden]){animation:calm-err .28s var(--ease) both}
+.search-empty{animation:xfade var(--t) var(--ease) both}
+@keyframes calm-err{0%{opacity:0;transform:translateX(-4px)}35%{opacity:1;transform:translateX(4px)}68%{transform:translateX(-2px)}100%{opacity:1;transform:none}}
+
+/* 8 two pulses */
+.scroll-line{animation-iteration-count:2!important}
+
+/* 9 late spinners: wait 250ms before appearing so fast actions never flicker */
+.auth-submit.loading::before,.auth-submit:disabled::before{opacity:0;animation:prog-show .18s var(--ease) .25s forwards,prog 1s linear .25s infinite!important}
+@keyframes prog-show{to{opacity:1}}
+.loader-inner{opacity:0;animation:xfade var(--t) var(--ease) .25s forwards}
+.loader.is-ready .loader-inner{animation:none;opacity:1}
+
+/* 10 slow tickers */
+img.sk{animation-duration:2.2s!important}
+.ticker-track,.marquee-track,[data-ticker]{animation:calm-ticker 45s linear infinite}
+.ticker-track:hover,.marquee-track:hover,[data-ticker]:hover{animation-play-state:paused}
+@keyframes calm-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  #mobile-nav,.search-results,#care details[open]>div,[role="tabpanel"],.auth-overlay .auth-modal,#lightbox img,.auth-error,.search-empty,.loader-inner,.scroll-line,.auth-submit.loading::before,.auth-submit:disabled::before,.ticker-track,.marquee-track,[data-ticker]{animation:none!important}
+  .loader-inner,.auth-submit.loading::before,.auth-submit:disabled::before{opacity:1!important}
+  [data-calm-parallax]{transform:none!important;will-change:auto}
+}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1589,6 +1646,30 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   document.addEventListener("mousemove",aim,{passive:true});
   document.documentElement.addEventListener("mouseleave",function(){aim(null)});
   addEventListener("scroll",function(){if(held.length)aim(null)},{passive:true});
+})();
+</script>
+<script>
+// 5 calm parallax: gentle ±12px scroll drift on desktop feature photos
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<768)return;
+  var targets=[].slice.call(document.querySelectorAll('#lookbook img'));
+  if(!targets.length)return;
+  targets.forEach(function(el){el.setAttribute("data-calm-parallax","")});
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=innerHeight||800;
+    targets.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.bottom<-100||r.top>vh+100)return;
+      var p=(r.top+r.height/2-vh/2)/vh;
+      var y=Math.max(-12,Math.min(12,p*-24));
+      el.style.setProperty("--py",y.toFixed(1)+"px");
+    });
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener("resize",update,{passive:true});
+  update();
 })();
 </script>
 </body>
