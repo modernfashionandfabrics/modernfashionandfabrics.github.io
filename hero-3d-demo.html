@@ -9,11 +9,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .txt{position:absolute;left:0;right:0;top:12%;text-align:center;padding:0 16px;pointer-events:none}
 h1{font-weight:400;font-size:clamp(30px,6vw,64px);line-height:1.15}
 p{margin-top:12px;font:16px/1.5 system-ui,sans-serif;color:#5B513A}
+.steps{max-width:900px;margin:0 auto;padding:72px 16px 30vh;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:24px}
+.step h2{font-weight:400;font-size:26px}
 </style></head><body>
 <section class="hero">
   <canvas id="c"></canvas>
   <div class="txt"><h1>Modern Fashion &amp; Fabrics</h1><p>T-shirt and pant manufacturing in Safipur</p></div>
 </section>
+<div class="steps">
+  <div class="step"><h2>Cutting</h2><p>Fabric is measured and cut to the buyer's pattern.</p></div>
+  <div class="step"><h2>Sewing</h2><p>Each piece is stitched into T-shirts and pants.</p></div>
+  <div class="step"><h2>Finishing</h2><p>Every item is checked, pressed and packed.</p></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -40,9 +48,9 @@ p{margin-top:12px;font:16px/1.5 system-ui,sans-serif;color:#5B513A}
 
   function size(){
     var w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-    var s=Math.max(.62,Math.min(1.15,w/h*.8));cloth.scale.set(s,s,s);cloth.position.y=w>h?-1.95:-1.1;
+    var s=Math.max(.62,Math.min(1.15,w/h*.8));cloth.scale.set(s,s,s);
   }
-  var mx=0;addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5},{passive:true});
+  var mx=0,turn={x:-.35,z:-.12,y:0,lift:0};addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5},{passive:true});
   function draw(ms){
     var time=ms*.001,p=geo.attributes.position;
     for(var i=0;i<p.count;i++){
@@ -50,7 +58,8 @@ p{margin-top:12px;font:16px/1.5 system-ui,sans-serif;color:#5B513A}
       p.array[i*3+2]=Math.sin(x*1.1-time*1.4)*.38+Math.sin(x*2.3+y*1.7-time*2)*.12+Math.cos(y*1.5+time*.9)*.18;
     }
     p.needsUpdate=true;geo.computeVertexNormals();
-    cloth.rotation.y+=(mx*.35-cloth.rotation.y)*.05;
+    cloth.rotation.set(turn.x,cloth.rotation.y+(turn.y+mx*.35-cloth.rotation.y)*.08,turn.z);
+    cloth.position.y=(innerWidth>innerHeight?-1.95:-1.1)+turn.lift;
     r.render(scene,cam);
   }
   var on=true,id=0;
@@ -59,7 +68,23 @@ p{margin-top:12px;font:16px/1.5 system-ui,sans-serif;color:#5B513A}
   addEventListener("resize",function(){size();draw(performance.now())});
   document.addEventListener("visibilitychange",run);
   if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[0].isIntersecting;run()}).observe(cv);
-  size();draw(0);run();
+  window.clothTurn=turn;size();draw(0);run();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  // without GSAP, or with reduced motion, everything simply stays visible
+  if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
+  var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=90%",pin:true,scrub:.6}});
+  tl.to(".txt",{y:-60,opacity:0},0);
+  if(window.clothTurn)tl.to(window.clothTurn,{x:-1.05,y:.5,z:.1,lift:.9,ease:"none"},0);
+  gsap.utils.toArray(".step").forEach(function(el,i){
+    gsap.from(el,{y:50,opacity:0,duration:.7,delay:i*.08,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",toggleActions:"play none none reverse"}});
+  });
 })();
 </script>
 </body></html>
