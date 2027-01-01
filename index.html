@@ -196,6 +196,37 @@ img.zoomable{cursor:zoom-in}
 html.dark #profile #machines tbody tr{background-color:rgba(214,175,110,.07)!important;background-image:linear-gradient(#d6af6e,#d6af6e),linear-gradient(rgba(214,175,110,.16),rgba(214,175,110,.16))!important}
 @media (prefers-reduced-motion:reduce){#profile #machines tbody tr{transition:none!important}}
 </style>
+<style id="headline-anim">
+.sequence-headline .w{display:inline-block;white-space:nowrap}
+.sequence-headline .c{display:inline-block;opacity:0}
+html body .sequence-headline span.w,html body .sequence-headline span.c{font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+// headline letters rise one by one, once, after the opening screen
+addEventListener("DOMContentLoaded",function(){
+  var el=document.querySelector(".sequence-headline");
+  var lang="en";try{lang=localStorage.getItem("mff-lang")||"en"}catch(e){}
+  if(!el||!window.anime||lang!=="en"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var text=el.textContent,done=false;
+  el.setAttribute("aria-label",text);el.textContent="";
+  text.trim().split(/\s+/).forEach(function(word,i){
+    if(i)el.appendChild(document.createTextNode(" "));
+    var w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+    word.split("").forEach(function(ch){var c=document.createElement("span");c.className="c";c.textContent=ch;w.appendChild(c)});
+    el.appendChild(w);
+  });
+  function restore(){if(done)return;done=true;el.textContent=text;el.removeAttribute("aria-label")}
+  var tries=0,t=setInterval(function(){
+    var s=document.getElementById("splash");
+    var covered=s&&getComputedStyle(s).display!=="none"&&getComputedStyle(s).visibility!=="hidden";
+    if(covered&&++tries<60)return;
+    clearInterval(t);
+    anime({targets:el.querySelectorAll(".c"),opacity:[0,1],translateY:["0.6em",0],rotate:[8,0],duration:800,delay:anime.stagger(35,{start:120}),easing:"easeOutExpo",complete:restore});
+    setTimeout(restore,3500); // never leave the name hidden
+  },100);
+});
+</script>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
