@@ -125,6 +125,27 @@ html.lite .topbar{box-shadow:none!important}
 <link rel="apple-touch-icon" href="app-icon-apple.png">
 <meta name="apple-mobile-web-app-title" content="Modern Fashion">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<style id="micro">
+/* small touch and hover feedback; "scale"/"translate" leave existing transforms alone */
+button,a[href],summary{-webkit-tap-highlight-color:transparent}
+button,a[href^="https://wa.me"]{transition:scale .15s ease,translate .2s ease,filter .2s ease}
+button:not(:disabled):active,a[href^="https://wa.me"]:active{scale:.95}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5B513A;outline-offset:2px}
+@media (hover:hover){
+  button:not(:disabled):hover{filter:brightness(1.06)}
+  #craft .border.border-outline-variant{transition:translate .25s ease,border-color .25s ease!important}
+  #craft .border.border-outline-variant:hover{translate:0 -4px;border-color:#5B513A}
+  footer a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat}
+  footer a:hover{background-size:100% 1px}
+}
+#tabbar button.on svg{animation:tabpop .25s ease}
+@keyframes tabpop{50%{scale:1.18}}
+@media (prefers-reduced-motion:reduce){
+  button,a{transition:none!important;animation:none!important}
+  button:active,a:active,#craft .border:hover{scale:1!important;translate:0!important}
+  #tabbar button.on svg{animation:none}
+}
+</style>
 </head>
 <body>
 <style>
