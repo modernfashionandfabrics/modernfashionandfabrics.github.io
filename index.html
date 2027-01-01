@@ -160,10 +160,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media (prefers-reduced-motion:reduce){#progress{display:none}}
 </style>
 <style id="lb-marker">
-/* marker stroke under the slogan */
-#sequence-subheadline{width:-moz-fit-content;width:fit-content;margin-left:auto!important;margin-right:auto!important;padding:0 6px;
-  background:linear-gradient(104deg,rgba(176,150,92,.45),rgba(176,150,92,.6)) 0 88%/100% .42em no-repeat;animation:marker 1s .9s cubic-bezier(.6,0,.2,1) backwards}
-@keyframes marker{from{background-size:0 .42em}}
 img.zoomable{cursor:zoom-in}
 #lightbox{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(24,20,12,.94);color:#F4F1EA;touch-action:pan-y pinch-zoom}
 #lightbox[open]{display:flex;align-items:center;justify-content:center}
@@ -175,7 +171,7 @@ img.zoomable{cursor:zoom-in}
 #lightbox .p,#lightbox .n{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #lightbox .p{left:20px}#lightbox .n{right:20px}
 #lightbox p{position:absolute;left:76px;right:76px;bottom:calc(32px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px}
-@media (prefers-reduced-motion:reduce){#sequence-subheadline,#lightbox img{animation:none}}
+@media (prefers-reduced-motion:reduce){#lightbox img{animation:none}}
 </style>
 <style id="charts">
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
