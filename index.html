@@ -290,6 +290,17 @@ html.dark #pill{background:linear-gradient(160deg,#ffffff4d,#e6cf9c1f 55%,#e6cf9
 #island.wide span{opacity:1;transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){.auth-overlay .auth-modal,#mobile-nav,.squash{animation:none!important}#island{transition:opacity .2s}}
 </style>
+<style id="pblur">
+/* progressive blur: content gets softer the closer it is to the screen edge */
+.pb{position:fixed;left:0;right:0;height:44px;z-index:40;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.pb.show{opacity:1;visibility:visible}
+.pb i{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to var(--d),transparent var(--a),#000 var(--b));mask-image:linear-gradient(to var(--d),transparent var(--a),#000 var(--b))}
+html .pb i:nth-child(1){-webkit-backdrop-filter:blur(1.5px)!important;backdrop-filter:blur(1.5px)!important;--a:0%;--b:50%}
+html .pb i:nth-child(2){-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;--a:35%;--b:75%}
+html .pb i:nth-child(3){-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;--a:65%;--b:100%}
+#pb-top{--d:top}#pb-bot{--d:bottom;bottom:0}
+@media (max-width:767px){.pb{height:32px}.pb i:nth-child(1),.pb i:nth-child(3){display:none}html .pb i:nth-child(2){--a:10%;--b:100%}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1392,6 +1403,24 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   }).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
   addEventListener("offline",function(){say("No internet","ইন্টারনেট নেই")});
   addEventListener("online",function(){say("Back online","ইন্টারনেট ফিরে এসেছে")});
+})();
+</script>
+<script>
+(function(){
+  function make(id){var d=document.createElement("div");d.id=id;d.className="pb";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i><i></i><i></i>";document.body.appendChild(d);return d}
+  var top=make("pb-top"),bot=make("pb-bot"),sec=document.getElementById("craft"),bar=document.querySelector(".topbar"),tabs=document.getElementById("tabbar"),on=null,wait=false;
+  if(!sec)return;
+  function place(){
+    top.style.top=(bar?Math.max(0,bar.getBoundingClientRect().bottom):0)+"px";
+    bot.style.bottom=(tabs?tabs.offsetHeight:0)+"px";
+  }
+  function check(){
+    wait=false;var s=sec.getBoundingClientRect().top<80;
+    if(s!==on){on=s;if(s)place();top.classList.toggle("show",s);bot.classList.toggle("show",s)}
+  }
+  addEventListener("scroll",function(){if(!wait){wait=true;requestAnimationFrame(check)}},{passive:true});
+  addEventListener("resize",function(){place();check()});
+  place();check();
 })();
 </script>
 </body>
