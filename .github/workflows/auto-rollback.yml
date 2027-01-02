@@ -1,0 +1,61 @@
+name: Auto rollback
+
+# After every upload: check the site files. If they are broken, put the last version back.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the site files
+        id: check
+        run: |
+          cat > /tmp/check.js <<'JS'
+          const fs = require("fs"), vm = require("vm");
+          const bad = [];
+          const read = f => { try { return fs.readFileSync(f, "utf8"); } catch (e) { bad.push(f + " is missing"); return null; } };
+          for (const f of ["app.js", "auth.js", "sw.js", "languages.js"]) {
+            const s = read(f);
+            if (s !== null) try { new vm.Script(s, { filename: f }); } catch (e) { bad.push(f + ": " + e.message); }
+          }
+          const m = read("manifest.webmanifest");
+          if (m !== null) try { JSON.parse(m); } catch (e) { bad.push("manifest: " + e.message); }
+          read("styles.css");
+          const h = read("index.html");
+          if (h !== null) {
+            if (h.length < 30000) bad.push("index.html is too small");
+            if (!/<\/body>\s*<\/html>\s*$/i.test(h)) bad.push("index.html is cut off at the end");
+            let n = 0;
+            for (const x of h.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
+              n++;
+              try { new vm.Script(x[1]); } catch (e) { bad.push("index.html script " + n + ": " + e.message); }
+            }
+          }
+          if (bad.length) { console.log(bad.join("\n")); process.exit(1); }
+          console.log("All files look fine");
+          JS
+          node /tmp/check.js
+
+      - name: Put the last version back
+        if: failure() && steps.check.outcome == 'failure' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "auto-rollback"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -r -q .
+          git checkout "$BEFORE" -- .
+          git commit -m "Auto rollback: the last upload was broken"
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
