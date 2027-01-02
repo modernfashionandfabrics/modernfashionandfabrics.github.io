@@ -104,6 +104,20 @@
           // textContent: whatever a visitor typed is shown as plain text, never run
           card.textContent = new Date(v("sentAt")).toLocaleString() + "\n" + v("name") + " (" + v("contact") + ")\n" +
             v("product") + (v("quantity") ? ", " + v("quantity") + " pcs" : "") + (v("message") ? "\n" + v("message") : "");
+          var del = document.createElement("button");
+          del.type = "button"; del.textContent = "Delete"; del.style.cssText = "display:block;margin-top:8px;padding:8px 18px";
+          del.addEventListener("click", function () {
+            if (!confirm("Delete this inquiry? It cannot be brought back.")) return;
+            del.disabled = true;
+            user.getIdToken().then(function (token) {
+              return fetch("https://firestore.googleapis.com/v1/" + row.document.name, { method: "DELETE", headers: { Authorization: "Bearer " + token } });
+            }).then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              card.remove();
+              if (!list.children.length) list.textContent = "No inquiries yet.";
+            }).catch(function () { del.disabled = false; del.textContent = "Could not delete. Try again"; });
+          });
+          card.appendChild(del);
           list.appendChild(card);
         });
         if (!list.children.length) list.textContent = "No inquiries yet.";
