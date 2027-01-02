@@ -1182,21 +1182,31 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
 <script>
 // Sign-in code is fetched after the page is on screen (at once if needed)
 (function(){
-  var started=false,ready=false;
+  var ready=false,started=false,broken=false,wanted=false;
+  var base="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
+  var btn=document.getElementById("auth-open");
+  function tell(text){
+    var m=document.getElementById("load-msg");
+    if(!m){m=document.createElement("div");m.id="load-msg";m.setAttribute("role","alert");
+      m.style.cssText="position:fixed;left:16px;right:16px;top:90px;max-width:420px;margin:auto;z-index:9950;background:#221c10;color:#f4f1ea;border-radius:12px;padding:12px 16px;text-align:center;font:14px/1.4 Inter,system-ui,sans-serif";
+      document.body.appendChild(m)}
+    m.textContent=text;clearTimeout(m._t);m._t=setTimeout(function(){m.remove()},4000);
+  }
+  function problem(){tell("Sign-in could not load. Check your internet, then reload the page.")}
+  function add(src,then){ // run "then" once: on load, on error, or after 10 s
+    var s=document.createElement("script"),over=false,t=setTimeout(function(){end()},10000);
+    function end(){if(over)return;over=true;clearTimeout(t);then()}
+    s.src=src;s.onload=s.onerror=end;document.body.appendChild(s);
+  }
   function start(){
     if(started)return;started=true;
-    ["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js","auth.js"].forEach(function(src){
-      var s=document.createElement("script");s.src=src;s.async=false;
-      if(src==="auth.js")s.onload=function(){ready=true};
-      document.body.appendChild(s);
-    });
+    add(base+"app-compat.js",function(){add(base+"auth-compat.js",function(){
+      broken=!window.firebase;
+      // the rest of auth.js (language, app download button) is needed either way
+      add("auth.js",function(){ready=true;if(wanted){wanted=false;if(broken)problem();else if(btn)btn.click()}});
+    })});
   }
-  var btn=document.getElementById("auth-open");
-  if(btn)btn.addEventListener("click",function(){
-    if(ready)return;start();
-    var t=setInterval(function(){if(ready){clearInterval(t);btn.click()}},150);
-    setTimeout(function(){clearInterval(t)},8000);
-  });
+  if(btn)btn.addEventListener("click",function(){if(!ready){wanted=true;start()}else if(broken)problem()});
   var lang="en";try{lang=localStorage.getItem("mff-lang")||"en"}catch(e){}
   if(lang!=="en")start();
   else addEventListener("load",function(){setTimeout(start,1800)});
