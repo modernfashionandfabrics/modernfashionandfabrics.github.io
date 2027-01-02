@@ -1704,5 +1704,23 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   setup(document.getElementById("mobile-nav"),12,7);
 })();
 </script>
+<script>
+// pagination: factory photos come four at a time
+(function(){
+  var first=document.querySelector('img[src^="factory-"]'),fig=first&&first.closest("figure");if(!fig)return;
+  var grid=fig.parentNode,cards=[].filter.call(grid.children,function(c){return c.tagName==="FIGURE"}),size=4,shown=size;
+  if(cards.length<=size)return;
+  var b=document.createElement("button");b.type="button";b.id="more-photos";
+  b.style.cssText="display:block;margin:16px auto 0;padding:12px 24px;border:1px solid #8c7a4e66;border-radius:999px;background:transparent;color:inherit;font:600 14px Inter,system-ui,sans-serif;cursor:pointer";
+  grid.parentNode.insertBefore(b,grid.nextSibling);
+  function draw(){
+    cards.forEach(function(c,i){c.style.display=i<shown?"":"none"});
+    var left=cards.length-shown;
+    b.textContent=left>0?"Show more photos ("+left+")":"";b.hidden=left<=0;b.style.display=left>0?"block":"none";
+  }
+  b.addEventListener("click",function(){shown+=size;draw()});
+  draw();
+})();
+</script>
 </body>
 </html>
