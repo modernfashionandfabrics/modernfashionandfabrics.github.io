@@ -417,6 +417,99 @@ html.dark #mobile-nav{background:#1d1912fa!important}
 #faq summary{padding:14px 0;cursor:pointer;font-weight:600}
 #faq p{padding:0 0 14px}
 </style>
+<style id="emil-polish">
+/* Emil Kowalski design engineering motion system (emilkowalski/skills) */
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --ease:var(--ease-out);
+  --t-press:160ms;
+  --t-menu:160ms;
+  --t-ui:220ms;
+  --t-modal:260ms;
+}
+
+/* Press feedback: subtle scale(0.97) on every pressable control */
+.icon-pill,.menu-toggle,.search-submit,.search-clear,#replay-btn,.auth-submit,.auth-google,.theme-toggle,.nav-link,.mobile-nav-link,#tabbar button,#lightbox button,#more-photos,a[href^="https://wa.me"]{
+  transition:transform var(--t-press) var(--ease-out),background-color var(--t-ui) ease,color var(--t-ui) ease,border-color var(--t-ui) ease,opacity var(--t-ui) ease!important;
+}
+.icon-pill:active,.menu-toggle:active,.search-submit:active,.search-clear:active,#replay-btn:active,.auth-submit:active,.auth-google:active,.theme-toggle:active,#lightbox button:active,#more-photos:active,a[href^="https://wa.me"]:active{
+  transform:scale(0.97)!important;
+}
+#tabbar button:active{transform:scale(0.94)!important}
+.nav-link:active,.mobile-nav-link:active{transform:scale(0.98)!important}
+
+/* GPU-safe accordions & spec rows (no layout-thrashing padding animation) */
+#care details{transition:background-color var(--t-ui) ease!important}
+#care details:hover,#care details[open]{padding-left:0!important}
+#care details summary{transition:transform var(--t-press) var(--ease-out)}
+#care details[open] summary>span:last-child{transform:rotate(45deg)}
+#care details summary>span:last-child{transition:transform var(--t-menu) var(--ease-out)!important}
+#care details[open]>div{animation:emil-slide-down var(--t-menu) var(--ease-out) both!important}
+@keyframes emil-slide-down{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+#craft dl>div{transition:background-color var(--t-ui) ease,transform var(--t-ui) var(--ease-out)!important}
+#craft dl>div:hover{padding-left:0!important;padding-right:0!important}
+
+/* Remove oversized bouncy entrances — calm, physical origins (never scale(0)) */
+a[href^="https://wa.me"].wa-show{animation:emil-wa-in 320ms var(--ease-out) both!important}
+@keyframes emil-wa-in{from{opacity:0;transform:translateY(16px) scale(0.95)}to{opacity:1;transform:none}}
+
+#island{transform-origin:center top;scale:.92;transition:width .36s var(--ease-in-out),opacity var(--t-ui) var(--ease-out),scale var(--t-ui) var(--ease-out)!important}
+#tip{transform-origin:bottom center;transform:translateY(4px) scale(0.96);visibility:hidden;transition:opacity 140ms var(--ease-out),transform 140ms var(--ease-out),visibility 140ms!important}
+#tip[style*="opacity: 1"],#tip.show{transform:translateY(0) scale(1);visibility:visible}
+
+/* Auth modal & drawer-feel entrance (modals centered, sheets ease-drawer) */
+.auth-overlay:not([hidden]){animation:emil-fade var(--t-ui) var(--ease-out) both}
+.auth-overlay:not([hidden]) .auth-modal{transform-origin:center!important;animation:emil-modal-in var(--t-modal) var(--ease-drawer) both!important}
+@keyframes emil-modal-in{from{opacity:0;transform:translateY(10px) scale(0.96)}to{opacity:1;transform:none}}
+@keyframes emil-fade{from{opacity:0}to{opacity:1}}
+
+/* Trigger-anchored mobile menu & search results dropdown */
+#mobile-nav:not([hidden]){transform-origin:calc(100% - 24px) 0!important;animation:emil-popover-in var(--t-menu) var(--ease-out) both!important}
+.search-results:not([hidden]){transform-origin:50% 0!important;animation:emil-popover-in var(--t-menu) var(--ease-out) both!important}
+@keyframes emil-popover-in{from{opacity:0;transform:translateY(-4px) scale(0.96)}to{opacity:1;transform:none}}
+
+/* Asymmetric hold-to-delete timing: slow deliberate hold, fast snappy release */
+#acc-delete-box .auth-submit::before{transition:transform var(--t-press) var(--ease-out)!important}
+#acc-delete-box .auth-submit.holding::before{transition:transform 1.2s linear!important}
+
+/* Smooth feedback banners */
+#newsletter-status:not([hidden]),.auth-msg:not([hidden]),.auth-ok:not([hidden]){animation:emil-slide-down var(--t-ui) var(--ease-out) both}
+
+/* Focus ring polish for search bar & inputs */
+.search-bar{transition:background-color var(--t-ui) ease,border-color var(--t-ui) ease,box-shadow var(--t-ui) var(--ease-out)!important}
+.auth-modal input{transition:border-color var(--t-press) ease,box-shadow var(--t-press) var(--ease-out)}
+
+/* Lightbox calm entrance */
+#lightbox[open]{animation:emil-fade var(--t-ui) var(--ease-out) both}
+#lightbox[open] img{animation:emil-modal-in var(--t-ui) var(--ease-out) both!important}
+
+/* Gate :hover transforms strictly to fine pointer devices (no sticky touch hovers) */
+@media (hover:none),(pointer:coarse){
+  #craft article:hover,#profile dl>div:hover,main article:hover{translate:0 0!important;box-shadow:none!important}
+  #craft article:hover img,#lookbook img:hover,#profile figure:hover img{transform:none!important}
+  #craft dl>div:hover{transform:none!important}
+  #care details:hover{background-color:transparent!important}
+}
+@media (hover:hover) and (pointer:fine){
+  #craft dl>div:hover{transform:translateX(6px)}
+  #care details:hover summary{transform:translateX(4px)}
+}
+
+/* Staggered group reveal (applied once by IntersectionObserver, non-blocking) */
+.emil-stagger-ready{opacity:0;transform:translateY(10px);transition:opacity 320ms var(--ease-out),transform 320ms var(--ease-out);transition-delay:var(--emil-d,0ms)}
+.emil-stagger-ready.emil-in{opacity:1;transform:none}
+
+/* Reduced motion: drop movement & loops, keep subtle opacity/color state feedback */
+@media (prefers-reduced-motion:reduce){
+  .emil-stagger-ready{opacity:1!important;transform:none!important;transition:none!important}
+  .icon-pill:active,.menu-toggle:active,.search-submit:active,.search-clear:active,#replay-btn:active,.auth-submit:active,.auth-google:active,.theme-toggle:active,#lightbox button:active,#more-photos:active,a[href^="https://wa.me"]:active,#tabbar button:active{transform:none!important}
+  #care details[open]>div,#mobile-nav:not([hidden]),.search-results:not([hidden]),.auth-overlay:not([hidden]) .auth-modal,#lightbox[open] img,a[href^="https://wa.me"].wa-show{animation:emil-fade 200ms ease both!important}
+  #care details[open] summary>span:last-child{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1667,12 +1760,11 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
 })();
 </script>
 <script>
-// 5 calm parallax: gentle ±12px scroll drift on desktop feature photos
+// 5 calm parallax: gentle ±12px scroll drift on desktop feature photos (direct transform, no child recalc)
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<768)return;
   var targets=[].slice.call(document.querySelectorAll('#lookbook img'));
   if(!targets.length)return;
-  targets.forEach(function(el){el.setAttribute("data-calm-parallax","")});
   var ticking=false;
   function update(){
     ticking=false;
@@ -1682,12 +1774,39 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
       if(r.bottom<-100||r.top>vh+100)return;
       var p=(r.top+r.height/2-vh/2)/vh;
       var y=Math.max(-12,Math.min(12,p*-24));
-      el.style.setProperty("--py",y.toFixed(1)+"px");
+      el.style.transform="translate3d(0,"+y.toFixed(1)+"px,0)";
     });
   }
   addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
   addEventListener("resize",update,{passive:true});
   update();
+})();
+</script>
+<script>
+// Emil Kowalski staggered group entrances (35-50ms steps, once, non-blocking)
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.IntersectionObserver)return;
+  var groups=[
+    {sel:'#craft article',step:50,cap:200},
+    {sel:'#craft dl > div',step:35,cap:175},
+    {sel:'#care details',step:40,cap:200}
+  ];
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add("emil-in");
+      io.unobserve(e.target);
+    });
+  },{threshold:0.08,rootMargin:"0px 0px -24px 0px"});
+  groups.forEach(function(g){
+    [].slice.call(document.querySelectorAll(g.sel)).forEach(function(el,i){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight)return;
+      el.style.setProperty("--emil-d",Math.min(i*g.step,g.cap)+"ms");
+      el.classList.add("emil-stagger-ready");
+      io.observe(el);
+    });
+  });
 })();
 </script>
 <script>
