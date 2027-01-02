@@ -29,7 +29,7 @@
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   const navLinks = Array.from(document.querySelectorAll(".nav-link, .mobile-nav-link"));
-  const navSections = ["scroll-track", "craft", "lookbook", "sizing", "reviews", "care"]
+  const navSections = ["scroll-track", "craft", "lookbook", "sizing", "reviews", "care", "profile"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const beats = Array.from(document.querySelectorAll(".beat"));

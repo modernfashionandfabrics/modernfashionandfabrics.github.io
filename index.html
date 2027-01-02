@@ -388,6 +388,18 @@ img.sk{animation-duration:2.2s!important}
   [data-calm-parallax]{transform:none!important;will-change:auto}
 }
 </style>
+<style id="navpill">
+/* tap pill glide for the computer menu and the phone menu */
+.nav-pill{position:absolute!important;left:0;top:0;width:0;height:0;margin:0!important;border-radius:999px;background:#60563b24;pointer-events:none;z-index:0;
+  transition:transform .38s cubic-bezier(.3,1.35,.5,1),width .38s cubic-bezier(.3,1.35,.5,1),height .2s}
+html.dark .nav-pill{background:#e6cf9c2b}
+.has-pill>a{position:relative;z-index:1}
+.has-pill>a::after{display:none!important}
+#mobile-nav.has-pill>a.is-active{background:transparent!important;box-shadow:none!important}
+#mobile-nav{background:#fbf8f1fa!important}
+html.dark #mobile-nav{background:#1d1912fa!important}
+@media (prefers-reduced-motion:reduce){.nav-pill{transition:none}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -775,7 +787,7 @@ img.sk{animation-duration:2.2s!important}
       </footer>
   </div>
 
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 <a href="https://wa.me/8801714565060?text=Hello%20Modern%20Fashion%20%26%20Fabrics%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Message us on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:1000;background:#60563B;color:#FBF7F0;border:1px solid rgba(251,247,240,.55);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(45,38,24,.25);text-decoration:none">WhatsApp</a>
 <script>
 (function(){
@@ -1625,30 +1637,6 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
 })();
 </script>
 <script>
-// magnetic buttons: they lean toward the mouse when it comes close
-(function(){
-  if(!matchMedia("(hover: hover) and (pointer: fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var sel='a[href*="wa.me"],.search-submit,#replay-btn,#auth-open,.auth-submit:not(#acc-delete-box .auth-submit),.auth-google,.theme-toggle';
-  var reach=70,held=[],e0=null,queued=false;
-  function pull(){
-    queued=false;var now=[];
-    if(e0)[].forEach.call(document.querySelectorAll(sel),function(b){
-      var r=b.getBoundingClientRect();if(!r.width)return;
-      var old=b._m||[0,0],cx=r.left+r.width/2-old[0],cy=r.top+r.height/2-old[1]; // centre without the pull
-      var dx=e0.clientX-cx,dy=e0.clientY-cy;
-      if(Math.abs(dx)>r.width/2+reach||Math.abs(dy)>r.height/2+reach)return;
-      b._m=[Math.max(-12,Math.min(12,dx*.25)),Math.max(-10,Math.min(10,dy*.3))];
-      b.style.translate=b._m[0].toFixed(1)+"px "+b._m[1].toFixed(1)+"px";now.push(b);
-    });
-    held.forEach(function(b){if(now.indexOf(b)<0){b._m=null;b.style.translate=""}});held=now;
-  }
-  function aim(e){e0=e;if(!queued){queued=true;requestAnimationFrame(pull)}}
-  document.addEventListener("mousemove",aim,{passive:true});
-  document.documentElement.addEventListener("mouseleave",function(){aim(null)});
-  addEventListener("scroll",function(){if(held.length)aim(null)},{passive:true});
-})();
-</script>
-<script>
 // 5 calm parallax: gentle ±12px scroll drift on desktop feature photos
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerWidth<768)return;
@@ -1670,6 +1658,40 @@ html.dark .theme-toggle{color:#e6cf9c;border-color:rgba(214,175,110,.45)}
   addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
   addEventListener("resize",update,{passive:true});
   update();
+})();
+</script>
+<script>
+(function(){
+  function setup(nav,padX,padY){
+    if(!nav)return;
+    var pill=document.createElement("span");pill.className="nav-pill";pill.setAttribute("aria-hidden","true");
+    if(getComputedStyle(nav).position==="static")nav.style.position="relative";
+    nav.classList.add("has-pill");nav.appendChild(pill);
+    var hover=null;
+    function move(){
+      var a=hover||nav.querySelector("a.is-active");
+      if(!a||!a.offsetWidth){pill.style.width="0px";return}
+      // the text box of the link, so the pill hugs the word in both menus
+      var r=document.createRange();r.selectNodeContents(a);
+      var t=r.getBoundingClientRect(),n=nav.getBoundingClientRect();
+      pill.style.width=(t.width+padX*2)+"px";pill.style.height=(t.height+padY*2)+"px";
+      pill.style.transform="translate("+(t.left-n.left-nav.clientLeft-padX)+"px,"+(t.top-n.top-nav.clientTop+nav.scrollTop-padY)+"px)";
+    }
+    function point(e){var a=e.target.closest("a");if(a&&nav.contains(a)){hover=a;move()}}
+    nav.addEventListener("pointerdown",point);
+    nav.addEventListener("mouseover",point);
+    nav.addEventListener("mouseleave",function(){hover=null;move()});
+    new MutationObserver(function(list){
+      if(list.every(function(m){return m.target===pill}))return;
+      if(list.some(function(m){return m.target===nav&&m.attributeName==="hidden"||/is-active/.test(m.target.className)}))hover=null;
+      move();
+    }).observe(nav,{subtree:true,attributes:true,attributeFilter:["class","hidden"],characterData:true,childList:true});
+    if(window.ResizeObserver)new ResizeObserver(move).observe(nav);
+    addEventListener("load",move);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(move);
+    move();
+  }
+  setup(document.querySelector(".top-nav"),12,8);
+  setup(document.getElementById("mobile-nav"),12,7);
 })();
 </script>
 </body>
