@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modernfashionandfabrics.github.io/sitemap.xml

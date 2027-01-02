@@ -27,6 +27,7 @@
     '<label>Product<input name="product" required maxlength="120" placeholder="T-shirt, polo, trouser..."></label>' +
     '<label>Quantity (pieces)<input name="quantity" maxlength="20" inputmode="numeric"></label>' +
     '<label>Message<textarea name="message" rows="4" maxlength="1000"></textarea></label>' +
+    '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
     '<button type="submit">Send inquiry</button><p role="status"></p></form>';
   footer.parentNode.insertBefore(box, footer);
   var form = box.querySelector("form"), status = box.querySelector("[role=status]");
@@ -37,6 +38,19 @@
   function newId() {
     var a = new Uint8Array(16); crypto.getRandomValues(a);
     return [].map.call(a, function (n) { return (n + 256).toString(16).slice(1); }).join("");
+  }
+
+  // Spam protection: a hidden trap field, a minimum filling time, and a limit per device.
+  var opened = 0, justSent = "";
+  form.addEventListener("focusin", function () { if (!opened) opened = Date.now(); });
+  function tooMany() {
+    var t = [];
+    try { t = JSON.parse(localStorage.getItem(STORE + "-times")) || []; } catch (e) {}
+    t = t.filter(function (x) { return Date.now() - x < 3600000; });
+    if (t.length >= 3) return true;
+    t.push(Date.now());
+    try { localStorage.setItem(STORE + "-times", JSON.stringify(t)); } catch (e) {}
+    return false;
   }
 
   // Background queue. Each inquiry keeps one id, so sending it again can never make a copy.
@@ -55,6 +69,8 @@
       if (r.ok || r.status === 409) { // 409: it had already arrived
         memory = load().filter(function (x) { return x.id !== item.id; }); save();
         status.textContent = "Thank you. Your inquiry has been sent.";
+        // thank-you page only for the one just typed, never for a later background retry
+        if (justSent === item.id && !memory.length) { location.href = "thank-you.html"; return; }
         flush();
       } else {
         status.textContent = "Could not send right now. It is saved and will be tried again. You can also use WhatsApp.";
@@ -73,7 +89,10 @@
     var data = { sentAt: new Date().toISOString() };
     ["name", "contact", "product", "quantity", "message"].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
     if (!data.name || !data.contact || !data.product) { status.textContent = "Please fill in name, contact and product."; return; }
-    memory = load(); memory.push({ id: newId(), data: data }); save();
+    if (form.elements.website.value || Date.now() - opened < 3000) { status.textContent = "Please wait a moment and press Send again."; return; }
+    if (tooMany()) { status.textContent = "You have sent several inquiries. Please use WhatsApp, or try again in an hour."; return; }
+    justSent = newId();
+    memory = load(); memory.push({ id: justSent, data: data }); save();
     form.reset(); status.textContent = "Sending...";
     flush();
   });
